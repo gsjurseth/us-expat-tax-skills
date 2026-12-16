@@ -1,0 +1,47 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Secret scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Personal-data and internal-path scan
+        run: |
+          fail=0
+          patterns='\b[0-9]{3}-[0-9]{2}-[0-9]{4}\b|\b(19|20)[0-9]{6}[-+][0-9]{4}\b|\bSE[0-9]{22}\b|/opt/hatch|/opt/muse'
+          if grep -RInE "$patterns" --exclude-dir=.git --exclude=ci.yml --exclude=.pre-commit-config.yaml .; then
+            echo "Forbidden personal-data or internal-path pattern found"; fail=1
+          fi
+          if git ls-files | grep -Ei '\.(pdf|sru|xlsx|xls|docx|eml|tax[0-9]*)$'; then
+            echo "Disallowed file extension tracked"; fail=1
+          fi
+          exit $fail
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: YAML sanity and metadata dates
+        run: |
+          pip install pyyaml pytest
+          python - <<'PY'
+          import datetime, glob, yaml
+          for path in glob.glob("skills/**/*.yaml", recursive=True):
+              data = yaml.safe_load(open(path))
+              assert isinstance(data, dict), path
+              verified = data.get("last_verified")
+              if verified:
+                  day = datetime.date.fromisoformat(str(verified))
+                  assert day <= datetime.date.today(), f"{path}: future last_verified"
+          for path in glob.glob("skills/*/evals/cases.yaml"):
+              cases = yaml.safe_load(open(path))["cases"]
+              ids = [c["id"] for c in cases]
+              assert len(ids) == len(set(ids)), f"{path}: duplicate case ids"
+          print("yaml ok")
+          PY
+      - name: Tests
+        run: python -m pytest tests/ -q
