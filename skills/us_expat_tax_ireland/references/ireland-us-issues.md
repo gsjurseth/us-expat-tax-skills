@@ -40,7 +40,7 @@ Separate at least these amounts before building Form 1116:
 - Capital Gains Tax (CGT).
 - Deposit Interest Retention Tax (DIRT).
 - Dividend Withholding Tax (DWT) - test whether any portion is refundable under domestic exemption or the US-Ireland treaty; refundable tax is not creditable.
-- Universal Social Charge (USC) - do not assume blanket creditability; test against current IRC 901/903 regulations and treaty relief provisions and escalate if material.
+- Universal Social Charge (USC) - generally claimed as a creditable income tax in practice, but with no definitive published IRS guidance; test against current IRC 901/903 regulations, document the position and escalate if material rather than assuming either blanket creditability or blanket denial.
 - Pay Related Social Insurance (PRSI) - Irish social security contribution; never creditable on Form 1116.
 - Exit Tax on Irish/EU investment funds or life assurance policies - escalate timing and creditability analysis.
 - Local Property Tax (LPT), Stamp Duty, Capital Acquisitions Tax (CAT - gift/inheritance tax), TV licence, late-filing surcharges, interest and penalties - not creditable income taxes.
@@ -78,7 +78,7 @@ Remittance basis (Irish-resident, non-domiciled taxpayers):
 - Many US citizens living in Ireland are Irish tax resident while retaining non-Irish domicile. Under Irish domestic law, non-doms are generally taxed on Irish-source income and gains, and on foreign-source income and gains only to the extent remitted to Ireland (subject to statutory exceptions such as certain offshore funds and Irish-performed employment duties; verify current-year rules).
 - US consequences: unremitted foreign income and gains pay zero Irish tax, leaving no Irish foreign tax credit to offset US tax.
 - IRC 865(g)(2) 10 percent test: capital gains of a US citizen with a tax home in Ireland are US-source unless the gain bears at least 10 percent foreign income tax. An unremitted non-dom sale bears 0 percent Irish tax and is US-source. Even taxable Irish CGT disposals (verify current standard CGT rate) must be tested per sale because Ireland's annual CGT exemption, losses or EUR/USD basis swings can drop Irish tax below 10 percent of the US gain.
-- Treaty Limitation of Relief: under the US-Ireland tax treaty, US treaty benefits on income taxed in Ireland on a remittance basis generally apply only to the amount actually remitted to Ireland (verify exact treaty article and text).
+- Treaty Limitation of Relief: under Article 24(6) of the US-Ireland tax treaty, treaty relief on income or gains taxed in Ireland on a remittance basis generally applies only to the amount actually remitted to or received in Ireland (verify current treaty text).
 - Mixed funds and delayed remittances: remitting prior-year foreign gains or income to Ireland in a later year can trigger Irish tax after the US tax year has closed, creating foreign tax credit carryback/carryforward limits or double taxation. Track clean capital versus income/gains before transferring funds to Ireland and escalate complex remittance histories.
 
 Departure, ordinary residence and wealth tax:
@@ -98,7 +98,7 @@ Classify every Irish and US pension separately before calculating:
 
 Key investigation points:
 
-- Treaty classification: Under Article 18 of the US-Ireland tax treaty (verify exact subparagraphs in the current treaty text), social security payments and similar public pensions are carved out of the saving clause and taxable only in the paying state, while private and occupational pensions remain subject to the saving clause. Government service pensions are covered separately under Article 19.
+- Treaty classification: Under Article 18(1)(b) of the US-Ireland tax treaty, social security payments made by one state to a resident of the other state are taxable only in the residence state, and Article 1(5)(a) carves that rule out of the saving clause -- so US Social Security paid to an Irish treaty resident is generally taxable only in Ireland (subject to the Article 24(6) remittance limitation), while an Irish State Pension paid to an Irish resident is not removed from US tax for a US citizen by that cross-border rule and needs foreign tax credit analysis. Private and occupational pensions (Article 18(1)(a)) remain subject to the saving clause. Government service pensions are covered separately under Article 19. Verify exact subparagraphs in the current treaty text.
 - Contributions, growth and foreign trust reporting: Do not assume Irish pensions are automatically tax-deferred in the United States. Employer contributions to non-qualified Irish occupational schemes can be currently taxable under IRC 402(b) (with potential taxation of vested growth for highly compensated employees). Individual or trust-based wrappers such as PRSAs, RACs, PRBs and ARFs can raise Form 3520 / 3520-A foreign trust reporting and PFIC (Form 8621) issues depending on trust versus contract legal form, funding ratio and whether administrative relief such as Rev. Proc. 2020-17 applies. Escalate.
 - Self-employment and totalization: Under the US-Ireland Social Security (Totalization) Agreement, a US citizen self-employed in Ireland remains subject to US self-employment tax (Schedule SE) alongside Irish Class S PRSI unless a Certificate of Coverage is obtained from the Irish Department of Social Protection (DSP). Irish PRSI is never creditable on Form 1116.
 
@@ -142,7 +142,7 @@ Work through this order:
 2. Identify US-source and foreign-source income by Form 1116 category, testing IRC 865(g)(2) on every capital gain (especially unremitted non-dom sales).
 3. Test FEIE eligibility and compare FEIE against the foreign tax credit limit.
 4. Split Irish tax into creditable and non-creditable or contested components (excluding PRSI, LPT, Stamp Duty and surcharges; verifying USC creditability and SARP impact).
-5. Check treaty resourcing under Article 24 and verify Limitation of Relief for unremitted non-dom income.
+5. Check treaty resourcing under Article 24 and verify the Article 24(6) Limitation of Relief for unremitted non-dom income.
 6. Check Irish-exempt or unremitted items taxable in the US: An Post State Savings, Prize Bonds, unremitted foreign accounts, PFICs, unit-linked life policies, Irish pension contributions/growth and IRC 988 mortgage gains.
 7. Check equity compensation sourcing, US workdays and US state tax exposure.
 8. Check payment timing (especially December CGT paid in January and Form 11 balancing payments paid in October/November), refunds, EUR/USD exchange rates and estimated payments.

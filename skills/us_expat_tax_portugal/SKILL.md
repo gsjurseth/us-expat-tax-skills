@@ -21,7 +21,7 @@
 
 ## Map Portuguese amounts to US concepts
 
-- Track the local tax calendar: Portugal uses a calendar tax year (1 January to 31 December), with Modelo 3 traditionally filed from 1 April to 30 June and final assessments typically issued by 31 July with payment due by 31 August (verify current-year rules). Check whether cash-basis or accrual-basis foreign tax credit timing applies when Year 1 balance due is paid in Year 2.
+- Track the local tax calendar: Portugal uses a calendar tax year (1 January to 31 December), with Modelo 3 traditionally filed from 1 April to 30 June and final assessments typically issued by 31 July with payment due by 31 August (verify current-year rules). Check whether cash-basis or accrual-basis foreign tax credit timing applies when Year 1 balance due is paid in Year 2; the accrual election is irrevocable without IRS consent, not a year-by-year choice.
 - Translate the document label and then classify the item under US rules. Income that is exempt or taxed at a flat rate (taxa liberatória) in Portugal, or exempt under NHR or IFICI, can still be fully taxable US income.
 - Separate creditable Portuguese IRS income tax (including solidarity surcharge / taxa adicional de solidariedade where structured as an income surtax; verify current-year rules) from Segurança Social contributions, IMI (municipal property tax), AIMI (additional real estate surcharge), Imposto do Selo (stamp duty), interest and penalties. Test each amount for foreign tax credit eligibility.
 - Check whether Portuguese tax was withheld, assessed, refunded or finally paid. Track later AT adjustments or refunds for IRC 905(c) foreign tax redeterminations.

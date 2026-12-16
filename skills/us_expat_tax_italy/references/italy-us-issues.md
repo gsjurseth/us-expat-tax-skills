@@ -4,7 +4,7 @@ This guide lists questions to investigate. It is not a statement that every item
 
 ## Documents and labels
 
-- *Modello 730*: simplified Italian income tax return for employees and pensioners (does not cover all foreign-asset or business schedules on its own; verify current-year scope).
+- *Modello 730*: simplified Italian income tax return for employees and pensioners. Since the 2024 filing season it can carry foreign-asset monitoring in *Quadro W* (the *730* equivalent of *Quadro RW*) and capital gains in *Quadro T*, so a foreign account no longer automatically forces *Modello Redditi PF*; it still does not cover every business or foreign-income schedule. Verify current-year scope.
 - *Modello Redditi Persone Fisiche* (Redditi PF): full Italian individual income tax return, including *Quadro RW* (foreign assets, IVIE and IVAFE), *Quadro RT* (capital gains), *Quadro RM* and *Quadro RL* (foreign financial and other income).
 - *Certificazione Unica* (CU): annual employer or payer statement of wages, pensions, withholding and deductions.
 - *Modello F24*: tax and social security payment form showing tax codes (*codici tributo*), reference year and payment dates.
@@ -29,7 +29,7 @@ Separate at least these amounts:
 - Substitute tax on capital gains, dividends and interest (*imposta sostitutiva*, commonly 26 percent or reduced rate on qualifying government bonds; verify current-year rates).
 - Substitute tax under *regime forfettario* (test net-gain/income-tax creditability and escalate if material).
 - Social security contributions (*contributi INPS* and professional *casse previdenziali*).
-- Foreign-asset wealth taxes: IVIE (foreign real estate) and IVAFE (foreign financial assets).
+- Foreign-asset wealth taxes: IVIE (foreign real estate), IVAFE (foreign financial assets) and the annual 0.2 percent tax on the value of cryptoassets (*imposta sul valore delle cripto-attività*, or *imposta di bollo* through an Italian intermediary).
 - Stamp duties and local non-income levies: *imposta di bollo*, IMU, TARI and *canone RAI*.
 - Interest, surcharges and penalties (*interessi* and *sanzioni*).
 
@@ -37,7 +37,7 @@ Do not claim a combined *Modello F24* payment total or full Italian tax bill as 
 
 Common creditability traps:
 
-- IVIE, IVAFE, *imposta di bollo*, IMU, TARI and *canone RAI* are wealth, property or stamp levies, not creditable foreign income taxes on Form 1116.
+- IVIE, IVAFE, the cryptoasset value tax, *imposta di bollo*, IMU, TARI and *canone RAI* are wealth, property or stamp levies, not creditable foreign income taxes on Form 1116.
 - INPS and professional *cassa* contributions are social security taxes and are never creditable on Form 1116.
 - Italian *detrazioni* (tax credits) reduce net IRPEF; only net income tax after credits and reductions can be creditable.
 - *Saldo* and *acconti* paid across two calendar years can mismatch cash-basis Form 1116 years; later refunds or *Avviso* adjustments can trigger an IRC 905(c) foreign tax redetermination.
@@ -53,6 +53,7 @@ Investigate:
 - Underlying dividends, interest, distributions and sales inside a *PIR*. Italian *PIR* exemption does not apply for US federal tax. A share sale inside a *PIR* bears no Italian capital gains tax, so it fails the IRC 865(g)(2) 10 percent test and is US-source unless treaty resourcing applies.
 - Even on ordinary accounts taxed at 26 percent, check IRC 865(g)(2) per sale: Italian *minusvalenze* (capital loss offsets) or EUR/USD currency swings can reduce Italian tax below 10 percent of the US-computed gain.
 - Whether any Italian or EU pooled fund (*fondo comune di investimento*, OICR, SICAV, UCITS ETF) is a passive foreign investment company (PFIC) requiring Form 8621.
+- Cryptoassets: residents generally disclose holdings in *Quadro RW* (or *Quadro W*) regardless of where they are held, pay the annual 0.2 percent value tax (not creditable), and report gains in *Quadro RT* (or *Quadro T*) under the substitute-tax regime. The gains rate was 26 percent for gains realised through 2025 and rose to 33 percent from 2026 for most cryptoassets, with exceptions to check; verify the rate and any threshold for the tax year, and reconcile to US Form 8949, Schedule D and the digital-asset question.
 - *Polizze vita* (*Ramo I*, *Ramo III* unit-linked, *multiramo*): these contracts rarely satisfy IRC 7702 life insurance rules. Check annual ordinary income under IRC 7702(g), foreign insurance excise tax on Form 720 (IRC 4371) unless treaty-exempted, and PFIC look-through on underlying unit-linked funds. Escalate.
 - Cost basis and currency gain or loss in both EUR and USD on every sale.
 - FBAR and Form 8938 reporting for the account and underlying assets.
@@ -65,7 +66,8 @@ Italy offers several domestic regimes that reduce Italian income tax for eligibl
 - *Regime forfettario*: flat substitute tax on deemed-profit turnover for eligible sole proprietors (*partite IVA*). Lower Italian tax can leave a residual US federal tax balance, and US Schedule SE applies unless a certificate of coverage is obtained.
 - Foreign pensioner flat-tax regime (Article 24-ter TUIR, 7 percent rate in qualifying municipalities; verify current-year rules): low Italian flat tax can leave residual US tax on US-taxable pensions and foreign income.
 - New-resident lump-sum regime (Article 24-bis TUIR; verify current-year flat fee): pays an annual fixed substitute amount on foreign-source income. It does not remove US worldwide taxation, and creditability of the lump-sum levy on Form 1116 is highly doubtful; escalate.
-- Leaving Italy: confirm Italian tax residence termination (*AIRE* registration and domestic residency tests; verify current-year rules). Italy's domestic exit tax mainly targets business transfers rather than ordinary individual portfolios, but verify if business assets or equity holdings are involved, and check IRC 877A separately if relinquishing US citizenship or long-term permanent residence.
+- Leaving Italy: confirm Italian tax residence termination under domestic residency tests (*AIRE* registration is for Italian citizens abroad, so it applies to dual Italian-US citizens; other foreign citizens normally cancel *anagrafe* residence -- verify current-year rules).
+- Matrimonial property: the Italian default regime is community of property (*comunione dei beni*) unless the couple elects separation. With a nonresident alien spouse, check IRC 879 community-income allocation before assuming all investment income is the US citizen's. Italy's domestic exit tax mainly targets business transfers rather than ordinary individual portfolios, but verify if business assets or equity holdings are involved, and check IRC 877A separately if relinquishing US citizenship or long-term permanent residence.
 
 ## Pensions, TFR and social security
 
@@ -108,7 +110,7 @@ Build one master account and asset inventory and then apply each regime:
 - FBAR (FinCEN Form 114): foreign financial accounts, maximum balance, joint ownership and signature authority. Pure-crypto foreign accounts have been excluded under FinCEN Notice 2020-2, hybrid fiat or securities accounts are not; INPS statutory pension entitlement is generally not an FBAR account, while individual-account *fondi pensione*, *PIP* and cash-value *polizze vita* can be. Verify for the year.
 - Form 8938: specified foreign financial assets. The higher thresholds for taxpayers living abroad require meeting the IRC 911(d)(1) bona fide residence or physical presence test, not merely an Italian address.
 - Schedule B: foreign account and trust questions.
-- Italian *Quadro RW* (for Italian filing awareness): foreign financial accounts and real estate reported to Agenzia delle Entrate for monitoring and IVIE/IVAFE calculation.
+- Italian *Quadro RW* (or *Quadro W* on a *Modello 730*, for Italian filing awareness): foreign financial accounts, cryptoassets and real estate reported to Agenzia delle Entrate for monitoring and IVIE/IVAFE calculation. Taxpayers under the Article 24-bis new-resident flat tax or the Article 24-ter 7 percent pensioner regime are generally exempt from *Quadro RW*, IVIE and IVAFE while the option lasts (subject to excluded jurisdictions under 24-bis); the *impatriati* regime alone gives no such exemption. Verify current-year rules.
 
 Explain differences. An account can belong on the FBAR without appearing on Form 8938, an asset can belong on Form 8938 without being an FBAR account, and *Quadro RW* tracks foreign assets from Italy's perspective (including US accounts and US real estate).
 

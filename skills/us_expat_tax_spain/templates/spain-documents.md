@@ -12,7 +12,7 @@ Mark each item received, missing, not applicable or to confirm. Redact DNI, NIE,
 - [ ] `Datos fiscales` issued by AEAT (or foral equivalent in País Vasco or Navarra)
 - [ ] Payment records for June and November installments, refunds and any `recargos` or interest
 - [ ] Any AEAT `Liquidación provisional`, `Liquidación definitiva` or treaty residency certificate
-- [ ] `Modelo 714` (Impuesto sobre el Patrimonio) and `Modelo 718` (Solidarity Tax), if filed
+- [ ] `Modelo 714` (Impuesto sobre el Patrimonio) and `Modelo 718` (Solidarity Tax, separate July filing window), if filed
 - [ ] `Modelo 720` (and `Modelo 721`, if applicable) foreign asset declarations, if filed
 - [ ] `Modelo 149` approval notice, if under the Beckham Law
 

@@ -3,17 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>US Expat Tax Skills — AI Agent Skills for US Citizens Abroad (FBAR, Foreign Tax Credit, Sweden, UK, Germany, France and more)</title>
-<meta name="description" content="Open-source AI agent skills for US expatriate tax preparation: intake, evidence ledgers, FBAR and Form 8938 checks, Foreign Earned Income Exclusion vs Foreign Tax Credit modelling, NIIT, dry-run reconciliation, and country overlays for Sweden plus draft overlays for United Kingdom, Germany, France, Netherlands, Spain, Portugal, Italy, Ireland, Switzerland, Norway, Denmark, Finland. Apache-2.0.">
-<meta name="keywords" content="US expat tax, US citizen abroad, FBAR, Form 8938, foreign tax credit, Form 1116, FEIE, Form 2555, NIIT, Form 8960, PFIC, US citizen in Sweden, Skatteverket, ISK, US citizen in United Kingdom, US citizen in Germany, US citizen in France, US citizen in Netherlands, US citizen in Spain, US citizen in Portugal, US citizen in Italy, US citizen in Ireland, US citizen in Switzerland, US citizen in Norway, US citizen in Denmark, US citizen in Finland, ISA, PEA, assurance-vie, Box 3, Modelo 720, NHR, Pillar 3a, agent skills, AI tax preparation, open source">
-<!-- TODO after repo creation: replace gsjurseth and set canonical to the GitHub Pages URL -->
+<title>US Expat Tax Skills — Open-Source AI Agent Skills for US Citizens Abroad</title>
+<meta name="description" content="Apache-2.0 AI agent skills (SKILL.md) to help US citizens abroad prepare and reconcile US federal returns and FBAR. Sweden overlay + 12 draft European overlays. Not tax advice.">
 <link rel="canonical" href="https://gsjurseth.github.io/us-expat-tax-skills/">
-<meta property="og:title" content="US Expat Tax Skills">
-<meta property="og:description" content="Open-source AI agent skills for US expatriate tax preparation and FBAR, with country overlays for Sweden, United Kingdom, Germany, France, Netherlands, Spain, Portugal, Italy, Ireland, Switzerland, Norway, Denmark, Finland. Evidence-led, human-reviewed, Apache-2.0.">
+<meta property="og:title" content="US Expat Tax Skills — Open-Source AI Agent Skills for US Citizens Abroad">
+<meta name="twitter:card" content="summary">
+<meta property="og:description" content="Open-source Apache-2.0 AI agent skills for US expat federal tax prep and FBAR (Sweden overlay + 12 draft European overlays). Not tax advice; taxpayer reviews, signs, and submits.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gsjurseth.github.io/us-expat-tax-skills/">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"US Expat Tax Skills","description":"Open-source AI agent skills for US expatriate federal tax preparation and FBAR from source documents, with country overlays such as Sweden.","license":"https://www.apache.org/licenses/LICENSE-2.0","programmingLanguage":"Markdown","codeRepository":"https://github.com/gsjurseth/us-expat-tax-skills","keywords":"US expat tax, FBAR, Form 8938, foreign tax credit, FEIE, NIIT, Sweden, United Kingdom, Germany, France, Netherlands, Spain, Portugal, Italy, Ireland, Switzerland, Norway, Denmark, Finland, agent skills"}
+{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"US Expat Tax Skills","description":"Open-source AI agent skills for US expatriate federal tax preparation and FBAR from source documents. Sweden overlay plus 12 draft European overlays. Not tax advice.","url":"https://gsjurseth.github.io/us-expat-tax-skills/","license":"https://www.apache.org/licenses/LICENSE-2.0","programmingLanguage":"Markdown","codeRepository":"https://github.com/gsjurseth/us-expat-tax-skills","keywords":"US expat tax, FBAR, Form 8938, foreign tax credit, FEIE, NIIT, Sweden, United Kingdom, Germany, France, Netherlands, Spain, Portugal, Italy, Ireland, Switzerland, Norway, Denmark, Finland, agent skills"}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -32,13 +31,18 @@ a{color:var(--accent)}
 .lede{font-size:1.15rem;color:var(--muted)}
 .card{background:var(--card);border-radius:.75rem;padding:1rem 1.25rem;margin:1rem 0}
 code{background:var(--card);padding:.1rem .35rem;border-radius:.3rem}
-footer{color:var(--muted);font-size:.9rem;margin-top:3rem}
+.notice{font-size:.95rem;border-left:3px solid var(--accent);padding:.25rem .75rem;margin:1rem 0}
+.actions{font-weight:600}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+footer{color:var(--muted);font-size:.9rem;max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 3rem;border-top:1px solid var(--card)}
 </style>
 </head>
 <body>
 <main>
 <h1>US Expat Tax Skills</h1>
-<p class="lede">Open-source AI agent skills for US citizens abroad: prepare and reconcile a US federal return and FBAR from source documents, with evidence for every number and a human in charge of filing.</p>
+<p class="lede">Open-source Markdown instruction files (<code>SKILL.md</code>) for AI agents, helping US citizens abroad organize source documents, build evidence ledgers, and reconcile US federal returns and FBAR.</p>
+<p class="notice"><strong>Not tax advice · Research draft (professional review pending).</strong> Keep documents in a private local workspace; you review, sign, and submit all filings.</p>
+<p class="actions"><a href="https://github.com/gsjurseth/us-expat-tax-skills">View on GitHub</a> · <a href="#country-overlays">Country overlays</a> · <a href="llms.txt">llms.txt</a></p>
 
 <div class="card">
 <strong>For agents:</strong> start with <a href="llms.txt">llms.txt</a>, then read the skill files in the
@@ -48,18 +52,18 @@ Use synthetic data in examples, keep taxpayer documents in a private workspace, 
 
 <h2>What it covers</h2>
 <ul>
-<li><strong>Core (generic):</strong> intake checklists, evidence ledgers, Foreign Earned Income Exclusion (Form 2555) vs Foreign Tax Credit (Form 1116) modelling, FBAR and Form 8938 checks, Net Investment Income Tax (Form 8960), PFIC escalation, dry-run reconciliation against preparer software, and filing review.</li>
-<li><strong>Sweden overlay:</strong> Skatteverket documents (slutskattebesked, inkomstdeklaration, årsbesked), which Swedish taxes are creditable, ISK and kapitalförsäkring wrappers, pensions and tjänstepension, treaty questions, RSU sourcing and multi-state workday exposure.</li>
-<li><strong>E-filing:</strong> route selection, per-jurisdiction opt-in, a human-entered submission packet, and confirmation tracking. The agent never handles credentials, signatures, payment instruments or submit buttons.</li>
+<li><strong>Core (generic):</strong> intake checklists, evidence ledgers, Foreign Earned Income Exclusion (Form 2555) vs Foreign Tax Credit (Form 1116) modelling, FBAR and Form 8938 checks, Net Investment Income Tax (Form 8960), PFIC escalation, dry-run reconciliation against preparer software, and filing review. <a href="https://github.com/gsjurseth/us-expat-tax-skills/blob/main/skills/us_expat_tax/SKILL.md"><code>us_expat_tax</code></a></li>
+<li><strong>Sweden overlay:</strong> Skatteverket documents (slutskattebesked, inkomstdeklaration, årsbesked), which Swedish taxes are creditable, ISK and kapitalförsäkring wrappers, pensions and tjänstepension, treaty questions, RSU sourcing and multi-state workday exposure. <a href="https://github.com/gsjurseth/us-expat-tax-skills/blob/main/skills/us_expat_tax_sweden/SKILL.md"><code>us_expat_tax_sweden</code></a></li>
+<li><strong>E-filing:</strong> route selection, per-jurisdiction opt-in, a human-entered submission packet, and confirmation tracking. The agent never handles credentials, signatures, payment instruments or submit buttons. <a href="https://github.com/gsjurseth/us-expat-tax-skills/blob/main/skills/us_expat_tax_efiling/SKILL.md"><code>us_expat_tax_efiling</code></a></li>
 </ul>
 
 <h2 id="country-overlays">Country overlays</h2>
-<p>Sweden is the original overlay. The following are first drafts, community review welcome; verify current-year rules and use a qualified local adviser before reliance.</p>
+<p>Sweden is the most developed overlay, though still pending professional tax review like the rest of the repository. The 12 overlays below are early first drafts — community review welcome; verify current-year rules and consult a qualified local adviser before reliance.</p>
 <ul>
 <li id="overlay-uk"><strong>United Kingdom overlay</strong> (draft): HMRC documents, ISA/SIPP wrappers, 6 April tax year, FIG regime. <a href="https://github.com/gsjurseth/us-expat-tax-skills/blob/main/skills/us_expat_tax_uk/SKILL.md">us_expat_tax_uk</a></li>
-<li id="overlay-germany"><strong>Germany overlay</strong> (draft): Finanzamt documents, bAV/Riester/Ruerup pensions, Vorabpauschale, exit tax. <a href="https://github.com/gsjurseth/us-expat-tax-skills/blob/main/skills/us_expat_tax_germany/SKILL.md">us_expat_tax_germany</a></li>
-<li id="overlay-france"><strong>France overlay</strong> (draft): DGFiP documents, PEA and assurance-vie, prelevements sociaux, IFI. <a href="https://github.com/gsjurseth/us-expat-tax-skills/blob/main/skills/us_expat_tax_france/SKILL.md">us_expat_tax_france</a></li>
-<li id="overlay-netherlands"><strong>Netherlands overlay</strong> (draft): Belastingdienst documents, Box 3 deemed return, 30 percent ruling. <a href="https://github.com/gsjurseth/us-expat-tax-skills/blob/main/skills/us_expat_tax_netherlands/SKILL.md">us_expat_tax_netherlands</a></li>
+<li id="overlay-germany"><strong>Germany overlay</strong> (draft): Finanzamt documents, bAV/Riester/Rürup pensions, Vorabpauschale, exit tax. <a href="https://github.com/gsjurseth/us-expat-tax-skills/blob/main/skills/us_expat_tax_germany/SKILL.md">us_expat_tax_germany</a></li>
+<li id="overlay-france"><strong>France overlay</strong> (draft): DGFiP documents, PEA and assurance-vie, prélèvements sociaux, IFI. <a href="https://github.com/gsjurseth/us-expat-tax-skills/blob/main/skills/us_expat_tax_france/SKILL.md">us_expat_tax_france</a></li>
+<li id="overlay-netherlands"><strong>Netherlands overlay</strong> (draft): Belastingdienst documents, Box 3 deemed return, 30% ruling. <a href="https://github.com/gsjurseth/us-expat-tax-skills/blob/main/skills/us_expat_tax_netherlands/SKILL.md">us_expat_tax_netherlands</a></li>
 <li id="overlay-spain"><strong>Spain overlay</strong> (draft): Agencia Tributaria documents, Modelo 720, Beckham regime, wealth tax. <a href="https://github.com/gsjurseth/us-expat-tax-skills/blob/main/skills/us_expat_tax_spain/SKILL.md">us_expat_tax_spain</a></li>
 <li id="overlay-portugal"><strong>Portugal overlay</strong> (draft): AT documents, NHR/IFICI regimes, PPR wrappers. <a href="https://github.com/gsjurseth/us-expat-tax-skills/blob/main/skills/us_expat_tax_portugal/SKILL.md">us_expat_tax_portugal</a></li>
 <li id="overlay-italy"><strong>Italy overlay</strong> (draft): Agenzia delle Entrate documents, flat-tax regime, IVAFE/IVIE, PIR. <a href="https://github.com/gsjurseth/us-expat-tax-skills/blob/main/skills/us_expat_tax_italy/SKILL.md">us_expat_tax_italy</a></li>
@@ -80,22 +84,30 @@ Use synthetic data in examples, keep taxpayer documents in a private workspace, 
 
 <h2>Safety and privacy</h2>
 <ul>
-<li>No personal data in the repository: generic skills, templates and synthetic examples only, enforced by CI scanning.</li>
-<li>Redact identifiers locally before documents reach an agent. Never commit SSNs, personnummer, account numbers or unredacted returns.</li>
+<li>No personal data in the repository: generic skills, templates and synthetic examples only, enforced by <a href="https://github.com/gsjurseth/us-expat-tax-skills/blob/main/.github/workflows/ci.yml">CI scanning</a>.</li>
+<li>Redact identifiers locally before documents reach an agent. Check your AI provider's privacy/retention settings before sharing even redacted documents. Never commit SSNs, personnummer, account numbers or unredacted returns.</li>
 <li>Explicit opt-in per jurisdiction — federal, FBAR, each state, residence country — before filing or paying anything.</li>
 <li>Adversarial evals cover pressure to omit income, falsify workdays, skip opt-in, commit personal data, and instructions injected into tax documents.</li>
 </ul>
 
-<h2>Licence</h2>
+<h2 id="faq">FAQ</h2>
+<h3>Can an AI agent prepare a US expat tax return?</h3>
+<p>An agent can do intake, document organisation, evidence ledgers, calculations, reconciliation against preparer software and draft preparation. The taxpayer remains responsible for reviewing, signing and submitting, and qualified professionals should handle material or uncertain positions.</p>
+<h3>What does the Sweden overlay cover?</h3>
+<p>Skatteverket documents, Swedish tax components and creditability, ISK and kapitalforsakring wrappers, pensions, treaty questions, equity compensation sourcing and US state workday exposure.</p>
+<h3>Is personal tax data included?</h3>
+<p>No. The repository contains only generic skills, templates and synthetic examples. Taxpayer profiles and documents stay in a private workspace outside the repository.</p>
+
+<h2>License</h2>
 <p>Apache License 2.0. Use it, modify it, build on it — including commercially — with attribution and the licence's warranty disclaimer.</p>
 
 <h2>Disclaimer</h2>
 <p>These skills do not make an AI agent a licensed tax preparer and do not provide tax or legal advice for a specific person. Tax law, treaty interpretation, thresholds and forms change; verify rules for the tax year in primary sources and use a qualified professional for material or uncertain positions. The taxpayer is responsible for reviewing, signing and submitting the return and FBAR.</p>
 
 <h2 id="support">Support</h2>
-<p>This project is free and open source (Apache-2.0). If it saved you a tax-consultant bill, you can support it via <a href="https://github.com/sponsors/gsjurseth">GitHub Sponsors</a>.</p>
+<p>This project is free and open source (Apache-2.0). If it saved you hours of document prep or reconciliation, you can support maintenance via <a href="https://github.com/sponsors/gsjurseth">GitHub Sponsors</a> or <a href="https://ko-fi.com/gsjurseth">Ko-fi</a>.</p>
 
-<footer>US Expat Tax Skills · Apache-2.0 · Research draft, professional review pending.</footer>
 </main>
+<footer>US Expat Tax Skills · Apache-2.0 · Research draft, professional review pending.</footer>
 </body>
 </html>

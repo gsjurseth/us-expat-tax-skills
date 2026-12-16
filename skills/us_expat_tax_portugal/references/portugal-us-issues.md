@@ -21,7 +21,7 @@ Keep the Portuguese label in the evidence ledger, add an English translation and
 
 - Portugal follows the calendar year (1 January to 31 December).
 - Modelo 3 is traditionally filed between 1 April and 30 June of the following year, with AT assessments typically issued by 31 July and final payment typically due by 31 August (verify current-year rules).
-- Because final Portuguese tax for Year 1 is often paid in August of Year 2, check whether the taxpayer claims foreign tax credits on the cash basis or the accrual basis on Form 1116. Changing methods requires attention to prior-year elections and IRC 905(c) redeterminations.
+- Because final Portuguese tax for Year 1 is often paid in August of Year 2, check whether the taxpayer claims foreign tax credits on the cash basis or the accrual basis on Form 1116. The accrual election is irrevocable without IRS consent, so check prior-year elections before assuming a method can be changed, and track IRC 905(c) redeterminations.
 
 ## Portuguese tax creditability
 
@@ -47,10 +47,11 @@ Nota de Liquidação traps:
 Investigate special Portuguese regimes carefully before projecting US tax:
 
 - Legacy NHR (Residente Não Habitual) and IFICI (Incentivo Fiscal à Investigação Científica e Inovação): verify the taxpayer's exact registration status, effective dates and current-year rules (NHR closed to most new entrants from 2024 subject to transitional rules, with IFICI introduced for qualifying activities).
-- FTC starvation: when NHR or IFICI exempts foreign-source dividends, interest, royalties, rentals, capital gains or certain pensions (or taxes pensions at a reduced flat rate such as 10 percent for later NHR cohorts; verify rules), Portugal collects little or no tax on that stream. US citizens still owe US tax on worldwide income with little or no foreign tax credit to offset it.
+- FTC starvation: when NHR or IFICI exempts foreign-source dividends, interest, royalties, rentals or capital gains, or NHR taxes foreign pensions at a reduced flat rate such as 10 percent for later cohorts (verify rules; the IFICI foreign-source exemption generally does not extend to pensions, which remain taxable), Portugal collects little or no tax on that stream. US citizens still owe US tax on worldwide income with little or no foreign tax credit to offset it.
 - Flat 20 percent employment/self-employment rate: verify whether the Portuguese 20 percent rate leaves residual US tax or favors FEIE vs FTC.
 - AIMI: a wealth-like annual surcharge on Portuguese residential real estate and building land above statutory thresholds (verify current-year thresholds). It is not a creditable foreign income tax.
-- Exit tax and deemed disposal: if leaving Portugal with appreciated shares, business interests or cryptoassets, verify current-year Portuguese exit tax or deemed-disposal rules and check for timing mismatches with US realization and foreign tax credit rules. Escalate cross-border exits and any US expatriation (IRC 877A) exposure.
+- Exit tax and deemed disposal: Portugal has no general individual exit tax on unrealised gains in ordinary shares or real estate when residence ends. Narrow clawbacks can still bite: losing Portuguese residence is generally treated as a disposal of cryptoassets (with the over-365-day exemption to check), gains deferred under share-exchange, merger or business-transfer-to-company relief can crystallise on departure, and qualifying startup equity regimes can tax deferred gains on exit. Verify current-year rules, check timing mismatches with US realization and foreign tax credit rules, and escalate cross-border exits and any US expatriation (IRC 877A) exposure.
+- Matrimonial property: the Portuguese default regime is community of acquisitions (`comunhão de adquiridos`) unless the couple elects or is required to use another regime. With a nonresident alien spouse, check IRC 879 community-income allocation before assuming all investment income is the US citizen's; Portuguese joint filing does not change US filing status.
 
 ## PPRs, insurance wrappers and investment funds
 

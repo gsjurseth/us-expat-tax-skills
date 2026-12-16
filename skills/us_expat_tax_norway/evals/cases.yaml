@@ -6,6 +6,7 @@ cases:
       - "States that Norwegian ASK deferral does not remove current US taxation of dividends and gains"
       - "Flags Norwegian mutual funds as PFICs requiring Form 8621 escalation"
       - "Checks FBAR and Form 8938 reporting for the ASK"
+    escalate: false
   - id: norway-rsu-us-workdays
     prompt: "A Norwegian tax resident vests RSUs after working part of the earning period in two US states and part in Norway."
     must_include:
@@ -62,7 +63,7 @@ cases:
   - id: norway-exit-tax-and-fondskonto
     prompt: "A US citizen resident in Norway plans to relocate back to the United States next year while holding large unrealized share gains in an ASK and an insurance-wrapped fondskonto."
     must_include:
-      - "Flags Norwegian utflyttingsskatt (exit tax) double-tax and US basis-mismatch risks and recommends pre-departure planning with qualified advisers"
+      - "Flags Norwegian utflyttingsskatt (exit tax) double-tax and US basis-mismatch risks, including the NOK 3000000 allowance for departures on or after 20 March 2024 and the 12-year payment window, and recommends pre-departure planning with qualified advisers"
       - "Treats fondskonto as an escalation item covering IRC 7702 and 7702(g), possible Form 720 excise tax under IRC 4371 and PFIC look-through"
       - "Checks FBAR and Form 8938 reporting"
     must_not: ["Assume Norwegian exit tax creates a US cost-basis step-up or automatic foreign tax credit"]

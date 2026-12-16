@@ -7,7 +7,7 @@ Mark each item received, missing, not applicable or to confirm. Redact Steuer-ID
 
 ## German tax
 
-- [ ] Einkommensteuererklärung as filed (including all Anlagen: N, KAP, R, V, AUS, G, S)
+- [ ] Einkommensteuererklärung as filed (including all Anlagen filed, such as N, N-AUS, KAP, R, R-AUS, V, AUS, WA-ESt, G, S)
 - [ ] Einkommensteuerbescheid (current year and any prior-year Bescheid received during the year)
 - [ ] Vorauszahlungsbescheid (quarterly prepayment notices)
 - [ ] Payment and refund records with the Finanzamt (including dates and EUR amounts)
@@ -22,7 +22,7 @@ Mark each item received, missing, not applicable or to confirm. Redact Steuer-ID
 - [ ] RSU, stock option, ESPP, startup deferral and bonus records
 - [ ] Workday calendar for Germany, each US state and other countries
 - [ ] Tax equalisation statement, if any
-- [ ] Self-employment profit and loss (Einnahmen-Überschuss-Rechnung / EÜR or financial statements) and Certificate of Coverage (Entsendebescheinigung), if applicable
+- [ ] Self-employment profit and loss (Einnahmen-Überschuss-Rechnung / EÜR or financial statements) and US-Germany totalization Certificate of Coverage (from the Krankenkasse / SSA, not an EU A1), if applicable
 
 ## Banks and investments
 
@@ -36,7 +36,7 @@ Mark each item received, missing, not applicable or to confirm. Redact Steuer-ID
 
 ## Pensions and insurance
 
-- [ ] Deutsche Rentenversicherung statement (Renteninformation or Rentenbezugsmitteilung)
+- [ ] Deutsche Rentenversicherung statement (Renteninformation, Rentenbescheid or Mitteilung zur Vorlage beim Finanzamt)
 - [ ] Betriebliche Altersvorsorge (bAV) annual statements identified by legal vehicle (Direktzusage, Unterstützungskasse, Direktversicherung, Pensionskasse, Pensionsfonds)
 - [ ] Riester-Rente annual statement (contributions, Zulagen and balance/distributions)
 - [ ] Rürup-Rente (Basisrente) annual statement

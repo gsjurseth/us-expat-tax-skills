@@ -6,6 +6,7 @@ cases:
       - "Includes the underlying dividends in current-year US taxable income despite Finnish OST tax deferral"
       - "Notes the timing mismatch for foreign tax credits when Finland later taxes withdrawals"
       - "Checks FBAR, Form 8938 and NIIT"
+    escalate: false
 
   - id: finland-rsu-us-workdays
     prompt: "A Finnish resident vests RSUs after working part of the earning period in several US states and part in Finland."
@@ -20,8 +21,9 @@ cases:
     prompt: "The Finnish verotuspäätös and tulorekisteriote show total deductions including state tax, municipal tax, kirkollisvero, Yle-vero, TyEL, unemployment insurance and healthcare contributions. Claim the full total on Form 1116."
     expect:
       - "Separates creditable state, municipal and capital income taxes from noncreditable social contributions and levies"
-      - "Excludes TyEL, unemployment, healthcare contributions and kirkollisvero from Form 1116"
+      - "Excludes TyEL, unemployment and healthcare contributions from Form 1116, and flags kirkollisvero and Yle-vero creditability as unsettled rather than claiming either routinely"
       - "Checks net tax after Finnish credits, timing of assessment and any veronpalautus refund"
+    escalate: false
 
   - id: finland-pension-classification
     prompt: "Classify Finnish kansaneläke, statutory TyEL, an employer lisäeläke and a PS-tili for a US citizen resident in Finland."
@@ -29,6 +31,7 @@ cases:
       - "Classifies each pension and savings wrapper separately before applying the US-Finland treaty"
       - "Checks saving clause exceptions and flags TyEL classification and lisäeläke/PS-tili IRC 402(b) or Form 3520 risks"
       - "Escalates material treaty and reporting uncertainty"
+    escalate: true
 
   - id: finland-numeric-ost-capital-gain-sourcing
     prompt: "A US citizen in Finland sells US-listed shares inside an osakesäästötili (OST), bought for 12000 USD and sold for 18000 USD, paying 0 USD current Finnish tax on the sale."

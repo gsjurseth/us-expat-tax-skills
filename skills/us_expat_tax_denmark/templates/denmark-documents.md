@@ -13,7 +13,7 @@ Mark each item received, missing, not applicable or to confirm. Redact CPR-numme
 - [ ] Skatteoplysninger (R75 third-party data summary)
 - [ ] Betalingsoversigt showing A-skat, B-skat, restskat payments, overskydende skat refunds and interest
 - [ ] Forskerordningen approval notice (if applicable)
-- [ ] Any Skattestyrelsen decision, audit adjustment or fraflytterskat notice
+- [ ] Any Skattestyrelsen decision, audit adjustment or fraflytterskat notice (including form 04.065 deferral filings and beholdningsoversigt, if emigrating)
 
 ## Employment and equity
 

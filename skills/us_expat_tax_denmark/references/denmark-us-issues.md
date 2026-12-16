@@ -35,9 +35,9 @@ Separate at least these amounts from Årsopgørelse and payment records:
 - National income taxes (such as bundskat and topskat; note Denmark is phasing in bracket reforms, so verify current-year national tax names and rates).
 - Tax on share income (aktieindkomstskat) and capital income (kapitalindkomst).
 - Flat gross tax under forskerordningen (Section 48E-F of Kildeskatteloven; verify current-year rate and eligibility).
-- Labour market contribution (arbejdsmarkedsbidrag / AM-bidrag, generally 8 percent of gross earned income): separate it from ordinary income tax and ATP, and verify current-year creditability treatment before claiming it on Form 1116.
+- Labour market contribution (arbejdsmarkedsbidrag / AM-bidrag, generally 8 percent of gross earned income): generally treated as a non-creditable social charge. Separate it from ordinary income tax and ATP, including inside the forskerordningen 32.84 percent combined rate (only the 27 percent component is tested for Form 1116).
 - Mandatory social contributions such as ATP (never creditable on Form 1116).
-- Church tax (kirkeskat): voluntary membership levy for Folkekirken, not a creditable foreign income tax.
+- Church tax (kirkeskat): voluntary membership levy for Folkekirken; creditability is unsettled (no clear IRS authority, practice varies). Do not claim it on Form 1116 routinely; escalate if material.
 - Property value tax (ejendomsværdiskat) and land tax (grundskyld): property levies, not creditable income taxes.
 - Interest, late penalties and restskattetillæg: not creditable income taxes.
 - Mark-to-market tax (lagerbeskatning) on an Aktiesparekonto or funds, and PAL-skat inside pension accounts: test timing, income category and creditability separately.
@@ -51,7 +51,7 @@ FTC vs. FEIE and NIIT:
 
 ## Aktiesparekonto, mark-to-market funds and insurance wrappers
 
-Denmark taxes Aktiesparekonto (ASK), accumulating mutual funds, most ETFs and certain investment companies under lagerbeskatning (annual mark-to-market taxation on unrealized plus realized gains, at a flat rate for ASK; verify current-year deposit cap and rate).
+Denmark taxes Aktiesparekonto (ASK, flat 17 percent; deposit ceiling DKK 166,200 for 2025 — verify current year), accumulating mutual funds, most ETFs and investment companies (investeringsselskaber) under lagerbeskatning (annual mark-to-market taxation on unrealized plus realized gains). Whether a fund is on Skattestyrelsen's positivlisten (share-based investment companies) decides share-income (27/42 percent) versus capital-income treatment and ASK eligibility; Danish minimum-taxed distributing funds (investeringsinstitutter med minimumsbeskatning) are instead generally realization-taxed. Verify current-year cap, rates and list status by ISIN.
 
 That Danish treatment creates major US issues:
 
@@ -68,7 +68,7 @@ Classify each pension separately before applying domestic or treaty rules:
 
 - Folkepension (Danish public state pension) and US Social Security: under the US-Denmark treaty, Article 18(2) social security benefits are carved out of the saving clause by Article 1(5)(a) and generally taxable only in the paying state. Verify current treaty text and protocol before citing an article.
 - ATP (Arbejdsmarkedets Tillægspension): confirm whether classified with social security or separately; escalate if material.
-- Arbejdsmarkedspension / firmapension (ratepension, livrente) and private pensions: Article 18(1) private pensions remain subject to the saving clause, and the US-Denmark treaty lacks a pension-contribution deferral article. Employer contributions can be currently taxable under IRC 402(b), annual growth may be taxable depending on vested status, employee-vs-employer funding ratio and grantor trust rules, and Form 3520 or Form 3520-A foreign trust reporting may apply. Escalate.
+- Arbejdsmarkedspension / firmapension (ratepension, livrente) and private pensions: Article 18(1)(a) allocates pension distributions (including lump sums) exclusively to the state where the scheme is established — the opposite of the usual residence rule — and only Article 18(1)(c) is excepted from the saving clause, so a US citizen's Danish pension remains US-taxable with Article 23 relief, while Denmark generally may not tax a US scheme pension. The treaty lacks a pension-contribution deferral article. Employer contributions can be currently taxable under IRC 402(b), annual growth may be taxable depending on vested status, employee-vs-employer funding ratio and grantor trust rules, and Form 3520 or Form 3520-A foreign trust reporting may apply. Escalate.
 - Aldersopsparing: funded with after-tax DKK and exempt from Danish tax on payout, while subject to annual PAL-skat (verify current-year rate). The US does not treat aldersopsparing as a Roth IRA; analyze annual growth, PFICs inside the account and foreign trust reporting. Escalate.
 - PAL-skat (pensionsafkastskat): levied on pension returns inside the scheme; do not automatically treat it as a personal creditable income tax on Form 1116 without analyzing ownership and US income recognition.
 - Government service pensions: review Article 19 and saving clause exceptions in the treaty text.
@@ -77,7 +77,8 @@ Classify each pension separately before applying domestic or treaty rules:
 ## Exit tax and cross-border moves
 
 - Denmark does not levy a general annual net wealth tax, though property value tax (ejendomsværdiskat) and land tax (grundskyld) apply to real estate.
-- Denmark levies an exit tax (fraflytterskat) on unrealized gains on shares and certain investment funds when full Danish tax residency ends, subject to statutory thresholds and residency-duration rules (verify current-year rules and deferral options with Skattestyrelsen).
+- Denmark levies an exit tax (fraflytterskat) on unrealized gains on shares and certain investment funds when full Danish tax residency ends, generally only if holdings are worth at least DKK 100,000 and the taxpayer was liable to Danish tax on share gains for at least 7 of the last 10 years (exceptions include Section 7P/7N shares and succession holdings; ASK holdings are generally outside it — verify). Deferral (henstand) is claimed on form 04.065 by 1 July after departure, generally requires security outside the EU/Nordic assistance area (including the United States), requires annual reporting by 1 July while a balance remains, and is generally unavailable for lagerbeskattede funds (verify current-year rules with Skattestyrelsen).
+- Owning a Danish ApS/A/S or using virksomhedsskatteordningen (business tax scheme) is an escalation item: CFC/Form 5471 and GILTI analysis for companies, and the Danish scheme's retained-profit taxation does not bind US Schedule C/SE treatment.
 - For a US citizen leaving Denmark, paying Danish exit tax without a corresponding US realization event creates a severe double-taxation risk because US foreign tax credits may expire or lack matching foreign-source income when the shares are sold years later. Escalate exit-tax planning before departing Denmark.
 
 ## Equity compensation and US workdays

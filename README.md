@@ -61,4 +61,4 @@ The `docs/` folder is a GitHub Pages site (SEO metadata, JSON-LD and `llms.txt` 
 
 ## Support
 
-This project is free and open source (Apache-2.0). If it saved you a tax-consultant bill, you can support it via [GitHub Sponsors](https://github.com/sponsors/gsjurseth).
+This project is free and open source (Apache-2.0). If it saved you hours of document prep or reconciliation, you can support maintenance via [GitHub Sponsors](https://github.com/sponsors/gsjurseth) or [Ko-fi](https://ko-fi.com/gsjurseth).

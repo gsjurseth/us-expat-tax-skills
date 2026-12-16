@@ -20,6 +20,7 @@ This guide lists questions to investigate. It is not a statement that every item
 - Oppjusteringsfaktor: upward adjustment factor applied in Norway to taxable share dividends and capital gains (verify current-year factor).
 - Formuesskatt: annual municipal and national net wealth tax.
 - Utflyttingsskatt: Norwegian exit tax on unrealized gains on shares and equity holdings when ceasing Norwegian tax residence.
+- PAYE (kildeskatt på lønn): flat-rate withholding scheme for many foreign workers (25 percent including trygdeavgift in recent years; verify rate, income cap and opt-out deadline) with no skattemelding or skatteoppgjør; only the income-tax component can be tested for Form 1116, never the trygdeavgift component.
 
 Keep the Norwegian label in the evidence ledger, add an English translation and then classify the item under US rules.
 
@@ -84,7 +85,8 @@ Apply the US-Norway treaty precisely (verify current treaty text and 1980 protoc
 ## Wealth tax and exit tax
 
 - Formuesskatt applies to worldwide net assets of Norwegian tax residents above annual statutory thresholds, with Norwegian valuation discounts that differ from US fair market value (verify current-year rules with Skatteetaten). Formuesskatt is not creditable on Form 1116 and does not adjust US asset basis.
-- Utflyttingsskatt (Norwegian exit tax) taxes unrealized gains on shares, equity funds, ASK holdings and certain equity rights when ceasing Norwegian tax residence (verify current-year thresholds, valuation rules and payment deadlines with Skatteetaten). Because the United States does not recognize a deemed disposition on leaving Norway or step up US basis for Norwegian exit tax, severe double taxation can occur. Escalate early, before changing residence.
+- Utflyttingsskatt (Norwegian exit tax) taxes unrealized gains on shares, equity funds, ASK and fondskonto holdings and certain equity rights when ceasing Norwegian tax residence. For departures on or after 20 March 2024, only net latent gain above a NOK 3,000,000 allowance is taxed (earlier departures: NOK 500,000 threshold), payment may be deferred up to 12 years from the end of the assigned year with interest/security, moving back within that period can cancel tax on assets still held, and post-departure value changes and foreign tax generally do not adjust it (verify current-year rules with Skatteetaten). Because the United States does not recognize a deemed disposition on leaving Norway or step up US basis for Norwegian exit tax, severe double taxation can occur. Escalate early, before changing residence.
+- Owning a Norwegian aksjeselskap (AS) is an escalation item: CFC/Form 5471 and GILTI analysis, Norwegian fritaksmetoden participation exemption does not bind the United States, and shareholder loans/dividends have separate Norwegian and US character. BSU home-savings accounts and IPS are likewise not US-recognized wrappers.
 
 ## Equity compensation and US workdays
 

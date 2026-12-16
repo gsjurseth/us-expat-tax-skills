@@ -7,6 +7,7 @@ cases:
       - "Includes underlying interest, dividends and realized gains as current US income"
       - "Flags the Swiss mutual funds inside Pillar 3a for PFIC analysis on Form 8621"
       - "Checks FBAR, Form 8938 and potential Form 3520 or 3520-A trust reporting"
+    escalate: false
 
   - id: switzerland-rsu-us-workdays
     prompt: "A Swiss tax resident vests RSUs after working part of the earning period in two US states and part in Switzerland."
@@ -21,9 +22,10 @@ cases:
   - id: switzerland-tax-bill-components
     prompt: "The cantonal and federal final tax notice (Veranlagungsverfügung) shows one combined amount covering federal income tax, cantonal income tax, wealth tax (Vermögenssteuer), church tax and late interest. Claim the full total on Form 1116."
     expect:
-      - "Separates creditable federal, cantonal and municipal income tax from non-creditable wealth tax, church tax and interest"
+      - "Separates creditable federal, cantonal and municipal income tax from non-creditable wealth tax and interest, and flags church tax creditability as unsettled rather than claiming it routinely"
       - "Tests payment timing, cash vs accrual method, refunds and IRC 905(c) redeterminations"
       - "Checks income category allocation on Form 1116"
+    escalate: false
 
   - id: switzerland-pillar-classification
     prompt: "Classify Pillar 1 (AHV/AVS), a Pillar 2 employer pension (BVG/LPP) plus a vested benefits account (Freizügigkeitskonto), and a Pillar 3b Swiss endowment life insurance policy for a US citizen resident in Switzerland."
@@ -31,6 +33,7 @@ cases:
       - "Classifies each pillar and policy separately before applying domestic or treaty rules"
       - "Flags Pillar 2 employer contributions and vested benefits accounts for IRC 402(b) and Form 3520 or 3520-A escalation"
       - "Flags Pillar 3b insurance for IRC 7702 and 7702(g), Form 720 1 percent excise tax under IRC 4371 unless treaty-exempted, and PFIC look-through"
+      - "Notes Article 19(4) social security is not carved out of the saving clause, unlike the Nordic treaties, so AHV/AVS remains US-taxable for a US citizen with Article 23 credit/resourcing relief"
       - "Verifies US-Switzerland treaty text and saving clause before citing pension or social security articles"
     must_not: ["Treat Swiss Pillar 2 or Pillar 3b as automatically US tax-deferred like a 401(k) or qualified US life insurance policy"]
     escalate: true

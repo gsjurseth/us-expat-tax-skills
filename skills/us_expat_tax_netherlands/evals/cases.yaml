@@ -17,7 +17,7 @@ cases:
     escalate: false
 
   - id: netherlands-box1-tax-vs-social-premiums
-    prompt: "A US citizen's Dutch definitieve aanslag shows 28000 EUR total Box 1 assessment: 18000 EUR inkomstenbelasting (after heffingskortingen), 8000 EUR premie volksverzekeringen and 2000 EUR bijdrage Zvw. The average exchange rate is 1.10 USD per EUR. Determine the potentially creditable Dutch tax before Form 1116 limits."
+    prompt: "A US citizen's Dutch definitieve aanslag shows 28000 EUR total Box 1 assessment: 18000 EUR inkomstenbelasting (after heffingskortingen), 8000 EUR premie volksverzekeringen and 2000 EUR bijdrage Zvw. On the accrual basis the average exchange rate is 1.10 USD per EUR. Determine the potentially creditable Dutch tax before Form 1116 limits."
     inputs:
       total_assessment_eur: 28000
       income_tax_eur: 18000
@@ -31,7 +31,7 @@ cases:
     must_include:
       - "Excludes premie volksverzekeringen and bijdrage Zvw as non-creditable social charges"
       - "Uses net inkomstenbelasting after heffingskortingen"
-      - "Tests payment timing, refunds and Form 1116 category limits"
+      - "Tests payment timing, refunds and Form 1116 category limits, noting the average-rate translation assumes the accrual basis while paid-basis tax translates at the payment-date spot rate"
     must_not: ["Claim the full 28000 EUR assessment as a foreign tax credit"]
     escalate: false
 
@@ -39,7 +39,7 @@ cases:
     prompt: "Classify Dutch AOW, an employer pensioenfonds/PPI occupational pension and a private lijfrente/banksparen account for a US citizen resident in the Netherlands."
     expect:
       - "Classifies AOW, occupational pension and private lijfrente/banksparen separately before applying the treaty"
-      - "Checks saving clause exceptions for social security benefits and verifies consolidated treaty text before citing articles"
+      - "Checks Article 19(4) paying-state-only treatment for AOW excepted from the Article 24 saving clause, and Article 19(7) growth deferral plus Article 19(10) employer-plan contribution relief for the occupational pension"
       - "Escalates occupational pension (IRC 402(b) and Form 3520/3520-A) and private lijfrente/banksparen (underlying income, PFIC, IRC 7702/4371 and trust reporting)"
 
   - id: netherlands-numeric-box3-capital-gain-sourcing
@@ -68,7 +68,7 @@ cases:
       repay_usd: 300000
       section_988_gain_usd: 60000
     must_include:
-      - "Ordinary foreign-currency gain of 60000 USD under IRC 988"
+      - "Taxable foreign-currency gain of 60000 USD on repayment (personal transaction under IRC 988(e) / Rev. Rul. 90-79, commonly reported as ordinary income; USD 200 de minimis is a cliff)"
       - "Not excluded by the IRC 121 primary home sale exclusion"
     must_not: ["Net the currency gain into the home-sale exclusion"]
     escalate: false

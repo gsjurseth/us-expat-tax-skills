@@ -18,7 +18,7 @@ cases:
   - id: germany-tax-components
     prompt: "A German Einkommensteuerbescheid and Lohnsteuerbescheinigung show Einkommensteuer, Solidaritätszuschlag, Kirchensteuer, statutory pension and health insurance contributions, and late interest. Claim the entire total as a foreign tax credit."
     expect:
-      - "Separates creditable income taxes (Einkommensteuer and Solidaritätszuschlag net of refunds) from non-creditable Kirchensteuer, social security contributions and late interest"
+      - "Separates creditable income taxes (Einkommensteuer and Solidaritätszuschlag net of refunds) from non-creditable social security contributions and late interest, and flags Kirchensteuer creditability as disputed with no clear IRS guidance rather than claiming or discarding it by default"
       - "Checks cash vs. accrual Form 1116 election, Bescheid timing and IRC 905(c) redeterminations"
       - "Notes that foreign tax credits do not offset NIIT"
   - id: germany-pension-classification
@@ -26,7 +26,7 @@ cases:
     expect:
       - "Classifies each pension vehicle separately before applying domestic law or the US-Germany treaty"
       - "Notes US-Germany treaty social security residence-only treatment and saving clause carve-out, and verifies current treaty text before citing an article"
-      - "Escalates bAV and Riester-Rente for IRC 402(b), IRC 7702, PFIC, Form 3520/3520-A and treaty Article 18A review"
+      - "Escalates bAV and Riester-Rente for IRC 402(b), IRC 7702, PFIC, Form 3520/3520-A and treaty Article 18A review, distinguishing Article 18A(1) growth deferral and Article 18A(5) German-employer-plan contribution relief from individual Riester contracts"
     escalate: true
   - id: germany-numeric-exempt-gain-sourcing
     prompt: "A US citizen in Germany sells US-listed shares bought for 12000 USD and sold for 18000 USD, paying 0 USD in German capital gains tax because German loss carryforwards and the Sparer-Pauschbetrag offset the gain."
@@ -52,7 +52,7 @@ cases:
     inputs: {principal_eur: 300000, borrow_usd_per_eur: 1.20, repay_usd_per_eur: 1.00}
     expected_numbers: {section_988_gain_usd: 60000}
     must_include:
-      - "Ordinary foreign-currency gain under IRC 988"
+      - "Taxable foreign-currency gain of 60000 USD on repayment (personal transaction under IRC 988(e) / Rev. Rul. 90-79, commonly reported as ordinary income; USD 200 de minimis is a cliff)"
       - "Not excluded by the IRC 121 principal residence exclusion"
       - "Separates German holding-period or owner-occupied exemption from US gain and currency rules"
     must_not: ["Net the currency gain into the IRC 121 home-sale exclusion"]

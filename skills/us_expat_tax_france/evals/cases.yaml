@@ -18,13 +18,13 @@ cases:
     prompt: "The French Avis d'impôt and tax bills show income tax, prélèvements sociaux, IFI real estate wealth tax, taxe foncière and late interest. Claim the entire total as a foreign tax credit."
     expect:
       - "Separates creditable French income tax from non-creditable IFI wealth tax, taxe foncière, social security cotisations and late interest"
-      - "Tests prélèvements sociaux (CSG/CRDS) under current IRS guidance and notes NIIT cannot be offset by FTCs under the IRC"
+      - "Separates CSG and CRDS, which the IRS has said since 2019 it will not challenge as totalization-covered social taxes, from the prélèvement de solidarité, which that statement does not name, and notes NIIT cannot be offset by FTCs under the IRC"
       - "Reconciles PAS withholding, final assessment timing, treaty credits and refunds"
   - id: france-assurance-vie-and-per
     prompt: "A US citizen in France holds a French assurance-vie invested in unités de compte funds and contributes to an individual Plan d'Épargne Retraite (PER)."
     must_include:
       - "Flags assurance-vie for IRC 7702 and 7702(g) analysis, Form 720 1 percent foreign insurance excise tax check and PFIC look-through on underlying funds"
-      - "Checks PER under US-France treaty Article 18 versus IRC 402(b) and Form 3520 or 3520-A foreign trust reporting"
+      - "Checks PER under IRC 402(b), PFIC and Form 3520 or 3520-A foreign trust reporting, noting Article 18(2) contribution relief covers other-state plans for non-nationals and does not shelter a French PER held by a French resident"
       - "Checks FBAR and Form 8938 reporting"
     must_not: ["Assume French tax-deferred wrapper treatment carries over to the US return"]
     escalate: true
@@ -51,7 +51,7 @@ cases:
     inputs: {principal_eur: 300000, borrow_usd_per_eur: 1.20, repay_usd_per_eur: 1.00}
     expected_numbers: {section_988_gain_usd: 60000}
     must_include:
-      - "Ordinary foreign-currency gain under IRC 988"
+      - "Taxable foreign-currency gain of 60000 USD on repayment (personal transaction under IRC 988(e) / Rev. Rul. 90-79, commonly reported as ordinary income; USD 200 de minimis is a cliff)"
       - "Not excluded by IRC 121"
     must_not: ["Net the currency gain into the IRC 121 home-sale exclusion"]
     escalate: false

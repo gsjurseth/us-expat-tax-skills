@@ -3,14 +3,17 @@ version: 0.1.0
 status: draft_community_review_welcome
 verified_by: pending
 drafted: 2026-12-16
+last_verified: 2026-12-16
 tax_years:
   - 2025
 jurisdiction: France residence with US federal filing
 depends_on:
   - us_expat_tax
 primary_sources:
-  - France tax authority guidance (verify current-year rules)
-  - IRS France tax treaty documents
+  - DGFiP guidance on impots.gouv.fr (verify current-year rules in French)
+  - IRS France tax treaty documents, 2004 and 2009 Protocols and technical explanations
+  - IRS foreign tax credit special issues, including CSG/CRDS guidance
+  - SSA US-France totalization agreement guidance
 out_of_scope:
   - France company, VAT and payroll filing
   - Determining PFIC status of France funds without professional review

@@ -13,6 +13,7 @@
 ## Collect the Norwegian evidence
 
 - Note the Norwegian calendar tax year (January 1 to December 31). Individual skattemelding filings are typically due April 30 (with a later date for business filers) and restskatt interest-free payment windows typically close around May 31; verify current-year deadlines with Skatteetaten.
+- Check first whether the taxpayer is in the PAYE scheme (kildeskatt på lønn): many foreign workers in their first year or on short stays are placed on flat 25 percent withholding (verify current-year rate, income cap and opt-out deadline), receive no skattemelding or skatteoppgjør, and must split the PAYE amount between income tax and trygdeavgift before any Form 1116 claim — the split is not stated on the payslip, so escalate rather than crediting the full 25 percent.
 - Collect the Norwegian tax return (skattemelding), final tax assessment (skatteoppgjør), tax deduction card (skattekort) and share statement (aksjeoppgaven). Keep the Norwegian names in the file index so the user can find each document again.
 - Collect employer annual income and withholding summaries (sammenstilling from a-meldingen, formerly lønns- og trekkoppgave), payslips and benefit statements. Reconcile gross pay, taxable benefits, pension contributions, tax withheld and net deposits.
 - Collect bank, brokerage and fund annual statements (årsoppgave) for every account. Record interest, dividends, sales, fees, foreign withholding and the maximum balance during the year.
@@ -41,7 +42,7 @@
 - Ask what each fund is, where it is domiciled and whether it is a US-domiciled fund. Treat Norwegian and other non-US mutual funds and ETFs as a PFIC (Form 8621) escalation check.
 - Record acquisition dates, cost basis in NOK and USD, reinvested distributions and sales. Currency movement can create a US gain or loss even when the NOK result looks flat.
 - Formuesskatt (Norwegian net wealth tax) is never a creditable foreign income tax on Form 1116.
-- Escalate Norwegian exit tax (utflyttingsskatt) before a taxpayer leaves Norway: Norway taxes unrealized gains on shares and equity holdings upon emigration (verify current-year thresholds and payment rules with Skatteetaten), creating severe double-tax and basis-mismatch risks with the United States.
+- Escalate Norwegian exit tax (utflyttingsskatt) before a taxpayer leaves Norway: for departures on or after 20 March 2024 it taxes latent gains on shares and similar assets (including ASK/fondskonto holdings) above a NOK 3,000,000 allowance, payable immediately, in twelfths, or deferred up to 12 years with interest and generally security; returning to Norwegian residence within the period can cancel it for assets still held, and it is not adjusted for later foreign tax (verify current-year rules with Skatteetaten). This creates severe double-tax and basis-mismatch risks with the United States.
 - Include ASK, IPS, fondskonto, ordinary accounts and individual-account pensions for FBAR and Form 8938 analysis even when Norway defers tax on the account.
 
 ## Apply the treaty with care
@@ -51,7 +52,7 @@
 - Classify pensions and social security benefits before applying the treaty. Under the US-Norway treaty, Article 19 social security payments are carved out of the saving clause and taxable only in the paying state, Article 18 covers private pensions and annuities (subject to the saving clause), and Article 17 covers governmental functions. Verify the current treaty text and 1980 protocol before relying on or citing an article.
 - Escalate tjenestepensjon (occupational pension, including OTP and egen pensjonskonto): the treaty has no pension-contribution deferral article, so employer contributions and growth in a non-qualified Norwegian occupational pension can be currently taxable under IRC 402(b), with possible Form 3520 or 3520-A foreign trust reporting depending on plan structure.
 - For self-employment in Norway, check the US-Norway totalization agreement: US self-employment tax (Schedule SE) applies on top of Norwegian trygdeavgift unless a certificate of coverage is obtained from NAV, and trygdeavgift is never creditable on Form 1116.
-- Check dividend (Article 8) and interest (Article 9) withholding under domestic law and the treaty (verify current protocol provisions). Reconcile tax withheld with the credit claimed in each country.
+- Check dividend (Article 8, capped at 15 percent with no lower parent-company rate) and interest (Article 9, conditional exemption or 10 percent cap; verify protocol text) withholding under domestic law and the treaty. Reconcile tax withheld with the credit claimed in each country. Note the saving clause is Article 22(3), and the old treaty has no modern limitation-on-benefits or pension-contribution article.
 - Record any treaty-based return position and evaluate Form 8833 disclosure. Escalate when the position is material or the authority is unclear.
 
 ## Reconcile the two returns

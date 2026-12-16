@@ -1,7 +1,8 @@
 name: us_expat_tax_finland
-version: 0.1.0
+version: 0.1.1
 status: draft_community_review_welcome
 verified_by: pending
+last_verified: 2026-12-16
 drafted: 2026-12-16
 tax_years:
   - 2025

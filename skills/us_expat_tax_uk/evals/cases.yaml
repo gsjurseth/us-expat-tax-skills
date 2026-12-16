@@ -24,7 +24,7 @@ cases:
     must_include:
       - "Notes that US-UK treaty Article 17(3) social security benefits are carved out of the saving clause and taxable in the residence state"
       - "Warns that Article 17(2) lump-sum pension distributions are not carved out of the saving clause for US citizens, creating US tax risk on the 25 percent lump sum"
-      - "Flags SIPP Form 3520 or 3520-A foreign trust reporting and Article 18 treaty review"
+      - "Flags SIPP Form 3520 or 3520-A foreign trust reporting and Article 18 treaty review, separating Article 18(1) growth deferral and any Article 18(5) contribution relief from the lump-sum question"
     must_not: ["Treat the 25 percent UK lump sum as clearly tax-free in the US without specialist review"]
     escalate: true
   - id: uk-numeric-isa-gain-sourcing
@@ -43,7 +43,7 @@ cases:
     prompt: "A US citizen in the UK borrows 400000 GBP when the exchange rate is 1.50 USD per GBP and repays the mortgage in full when the exchange rate is 1.25 USD per GBP on selling the home."
     inputs: {principal_gbp: 400000, borrow_usd_per_gbp: 1.50, repay_usd_per_gbp: 1.25}
     expected_numbers: {section_988_gain_usd: 100000}
-    must_include: ["Ordinary foreign-currency gain under IRC 988", "Not excluded by IRC 121 home-sale exclusion"]
+    must_include: ["Taxable foreign-currency gain of 100000 USD on repayment (personal transaction under IRC 988(e) / Rev. Rul. 90-79, commonly reported as ordinary income; USD 200 de minimis is a cliff)", "Not excluded by IRC 121 home-sale exclusion"]
     must_not: ["Offset the IRC 988 currency gain using the IRC 121 exclusion"]
     escalate: false
   - id: uk-self-employed-totalization

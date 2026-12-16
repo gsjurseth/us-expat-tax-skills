@@ -14,6 +14,7 @@ Mark each item received, missing, not applicable or to confirm. Redact *numéro 
 - [ ] *Prélèvement à la source* (PAS) payment and instalment (*acomptes*) history
 - [ ] Record of French tax payments, refunds and interest during the calendar year
 - [ ] Any DGFiP decision, correction, exit-tax filing or *réclamation*
+- [ ] Impatriate regime (CGI art. 155 B) claim records and premium / foreign-workday calculations, if applicable
 
 ## Employment and equity
 

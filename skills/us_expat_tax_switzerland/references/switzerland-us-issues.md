@@ -27,7 +27,7 @@ Keep the local-language label in the evidence ledger, add an English translation
 
 - Switzerland uses the calendar year (January 1 to December 31) for individuals.
 - Filing deadlines are set by each canton (commonly March 31 of the following year, with cantonal extensions available; verify current-year cantonal rules and extension fees).
-- Deadlines to request a subsequent ordinary assessment (NOV) for Quellensteuer taxpayers are strictly enforced (verify current-year cantonal deadline, commonly March 31 of the following year).
+- NOV is generally mandatory at gross employment income of CHF 120,000 or more (and above cantonal thresholds for other income/wealth); below that it may be requested voluntarily. The request deadline is generally March 31 of the following year, is not extendable, and a voluntary request is generally irrevocable while tax-at-source status continues (verify current-year cantonal rules).
 - Provisional bills (Provisorische Rechnung) are paid during or shortly after the tax year, while final assessments (Veranlagungsverfügung) are frequently issued one to two years later.
 - Form 1116 timing: test cash basis (paid in the year, watching year-end provisional payments) against the accrual election (accrued for the tax year, requiring IRC 905(c) foreign tax redeterminations when the final assessment differs or yields a refund). Note that an accrual election binds future years.
 
@@ -38,7 +38,7 @@ Separate at least these amounts from the Swiss tax notices and payroll statement
 - Direct Federal Income Tax (Direkte Bundessteuer / Impôt fédéral direct).
 - Cantonal and municipal income tax (Kantons- und Gemeindesteuer / Impôt cantonal et communal sur le revenu).
 - Cantonal and municipal wealth tax (Vermögenssteuer / Impôt sur la fortune): NOT a creditable income tax on Form 1116.
-- Church tax (Kirchensteuer / Impôt ecclésiastique): test carefully; generally treated as non-creditable.
+- Church tax (Kirchensteuer / Impôt ecclésiastique): creditability is unsettled — there is no clear IRS authority, practice varies, and membership is avoidable by leaving the church. Do not claim it on Form 1116 routinely; escalate if material.
 - Social security and payroll charges (AHV/IV/EO/ALV, NBUV accident insurance): NOT creditable income taxes on Form 1116.
 - Non-income levies such as the Serafe media fee, fire-service exemption levy (Feuerwehrersatzabgabe), military exemption tax (Wehrpflichtersatzabgabe), personal head taxes, late interest and penalties: NOT creditable.
 - Swiss 35 percent Verrechnungssteuer: only the non-refundable net tax after Swiss reclaim or treaty reduction can be tested for Form 1116. Refundable excess withholding is never creditable.
@@ -66,7 +66,7 @@ Investigate:
 
 Classify every pension separately before applying domestic or treaty rules:
 
-- Pillar 1 (AHV/AVS): statutory public social security. Contributions are not creditable on Form 1116. Check the US-Switzerland treaty provisions on social security benefits and the saving clause before reporting benefits (verify current treaty text and technical explanation).
+- Pillar 1 (AHV/AVS): statutory public social security. Contributions are not creditable on Form 1116. Article 19(4) social security benefits are **not** carved out of the saving clause (unlike the Nordic treaties): the residence state may tax them, source-state tax is capped at 15 percent, and a US citizen remains US-taxable with Article 23 credit/resourcing relief. Verify treaty text and technical explanation before reporting benefits.
 - Pillar 2 (BVG/LPP, Überobligatorium, and Freizügigkeitskonto): Swiss occupational pension plans are not US-qualified plans under IRC 401(a), and the US-Switzerland treaty has no general contribution-deferral provision comparable to US-qualified plans. Employer contributions and, depending on plan structure and highly compensated employee status under IRC 402(b), vested accrued earnings can be currently taxable in the United States. Track US tax basis carefully to avoid double taxation on later distributions. Review Form 3520 / 3520-A exposure (especially for individual vested benefits accounts or plans with high employee contributions; Rev. Proc. 2020-17 relief is narrow and must be verified per plan). Escalate.
 - Pillar 2 and Pillar 3a lump-sum withdrawals: Switzerland generally taxes lump-sum withdrawals separately at reduced domestic rates or via Quellensteuer when paid abroad (with potential treaty reclaim depending on destination and plan type). US treatment depends on prior US basis tracked, IRC 402(b)/IRC 72 rules and treaty provisions (verify treaty text; escalate).
 - Government service pensions: verify the treaty government-service article and saving-clause exceptions before classifying.
@@ -76,7 +76,7 @@ Classify every pension separately before applying domestic or treaty rules:
 ## Wealth tax, lump-sum taxation and exit considerations
 
 - Wealth tax (Vermögenssteuer): levied annually by cantons and municipalities on worldwide net assets (foreign real estate is typically exempt from Swiss tax directly but included for rate progression). Non-creditable on Form 1116.
-- Lump-sum taxation (Pauschalbesteuerung / Imposition d'après la dépense / forfait fiscal): available in certain cantons only to qualifying non-Swiss nationals not gainfully employed in Switzerland (verify cantonal availability). Special treaty restrictions limit US-Switzerland treaty benefits for lump-sum taxpayers unless specific conditions are met (verify treaty text). Escalate immediately.
+- Lump-sum taxation (Pauschalbesteuerung / Imposition d'après la dépense / forfait fiscal): available in certain cantons only to qualifying non-Swiss nationals not gainfully employed in Switzerland (verify cantonal availability). Treaty residence generally requires the 'modified' lump sum including Swiss tax on all US-source income (Article 4(5); verify text), and Form 1116 creditability of expenditure-based tax is unsettled — do not claim it routinely. Escalate immediately.
 - Departure / exit from Switzerland: Switzerland does not generally impose a broad individual exit tax on private movable securities upon leaving, though part-year federal/cantonal tax returns apply up to the departure date, cross-border Pillar 2/3a withdrawals can incur Swiss Quellensteuer (verify treaty reclaim rules) and Swiss real property sales trigger cantonal Grundstückgewinnsteuer. If relinquishing US citizenship or long-term green card status, separately evaluate US expatriation rules (IRC 877A) and Form 8854.
 
 ## Equity compensation and US workdays
@@ -94,7 +94,7 @@ For RSUs, stock options, ESPP and bonuses:
 ## Property and housing
 
 - Separate a personal residence, holiday home and rental property.
-- Imputed rental value (Eigenmietwert / Valeur locative): historically taxed as Swiss income for owner-occupiers alongside mortgage interest and maintenance deductions (Switzerland has had legislative proposals to abolish or reform Eigenmietwert; verify current-year rules). Imputed rental value is not US income; do not import it into the US return, and watch how Swiss deductions and tax allocation affect Form 1116.
+- Imputed rental value (Eigenmietwert / Valeur locative): taxed as Swiss income for owner-occupiers alongside mortgage interest and maintenance deductions through tax year 2028; voters approved abolition on 28 September 2025 and the Federal Council set entry into force for 1 January 2029, when related deductions are also curtailed (verify cantonal implementation). Imputed rental value is not US income; do not import it into the US return, and watch how Swiss deductions and tax allocation affect Form 1116.
 - Check IRC 988 on a CHF mortgage: repaying or refinancing a CHF-denominated mortgage when CHF has weakened against USD creates ordinary foreign-currency gain under IRC 988 that the IRC 121 home-sale exclusion does not shield. A currency loss when CHF has strengthened against USD is a nondeductible personal loss on a primary residence (while CHF appreciation can separately increase USD-measured home-sale gain).
 - Record mortgage interest, rental income, expenses, US depreciation and sale proceeds in both CHF and USD.
 - Cantonal real estate capital gains tax (Grundstückgewinnsteuer) on a Swiss property sale is distinct from general income tax; evaluate foreign-source real property gain character, creditability and IRC 121 exclusion interaction carefully.
@@ -116,6 +116,8 @@ Build one account inventory and then apply each regime:
 - Ignoring employer Pillar 2 contributions, extra-mandatory plans or Freizügigkeitskonto reporting (IRC 402(b), FBAR, Form 8938, Form 3520 / 3520-A).
 - Mixing provisional tax payments, Quellensteuer and delayed final assessments without tracking Form 1116 cash vs accrual rules and IRC 905(c) redeterminations.
 - Choosing FTC automatically without checking canton tax rates against FEIE (especially in low-tax cantons).
+- Holding US securities at a Swiss qualified-intermediary bank without reconciling DA-1 credit, R-US 164 additional retention and Form W-9 status, or claiming the 15 percent dividend treaty rate via W-8BEN as if not a US person.
+- Crossing into professional securities trading (gewerbsmässiger Wertschriftenhandel) in Swiss eyes, which can make private capital gains taxable Swiss business income, or holding a Swiss GmbH/AG without CFC/Form 5471 and GILTI analysis.
 - Overlooking US-citizen and nonresident-alien spouse filing trade-offs (MFS 125,000 USD NIIT threshold vs Head of Household under IRC 2(b)(2)(C) vs the risk of an IRC 6013(g) election pulling the Swiss spouse's Pillar 3a and PFICs into US reporting).
 
 ## Small balance due investigation

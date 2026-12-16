@@ -15,6 +15,7 @@ Mark each item received, missing, not applicable or to confirm. Redact Swiss AHV
 - [ ] Nachträgliche ordentliche Veranlagung (NOV) request or decision, if applicable
 - [ ] Tax payment and refund ledger showing dates and CHF amounts paid by tax year
 - [ ] Verrechnungssteuer / Impôt anticipé reclaim summary or treaty refund claims
+- [ ] DA-1 foreign withholding credit and R-US 164 additional-retention reclaim records, if US securities held at a Swiss bank
 
 ## Employment and equity
 

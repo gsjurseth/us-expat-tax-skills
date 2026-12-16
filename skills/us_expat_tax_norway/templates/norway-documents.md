@@ -7,6 +7,7 @@ Mark each item received, missing, not applicable or to confirm. Redact fødselsn
 
 ## Norwegian tax
 
+- [ ] PAYE (kildeskatt på lønn) tax receipt and opt-out records, if in the PAYE scheme (no skattemelding is issued)
 - [ ] Skattemelding as filed (with all attachments)
 - [ ] Skatteoppgjør (final tax assessment)
 - [ ] Skattekort for the tax year

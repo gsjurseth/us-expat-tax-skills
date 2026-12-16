@@ -7,7 +7,7 @@ Mark each item received, missing, not applicable or to confirm. Redact *codice f
 
 ## Italian tax
 
-- [ ] *Modello 730* or *Modello Redditi Persone Fisiche* as filed (including *Quadro RW*, *RT*, *RM*, *RL*)
+- [ ] *Modello 730* or *Modello Redditi Persone Fisiche* as filed (including *Quadro RW*/*W*, *RT*/*T*, *RM*, *RL*)
 - [ ] *Ricevuta di presentazione* (electronic filing receipt)
 - [ ] All *Modello F24* payment receipts with *codici tributo* and payment dates (*saldo* and *acconti*)
 - [ ] *Cassetto fiscale* summary of payments, credits (*compensazioni*) and refunds
@@ -35,6 +35,7 @@ Mark each item received, missing, not applicable or to confirm. Redact *codice f
 - [ ] *CUPE* dividend statements and interest withholding records
 - [ ] Sale notes, *Certificazione delle minusvalenze*, cost basis (EUR and USD) and *imposta sostitutiva* records
 - [ ] Fund names, ISINs, domicile (UCITS/SICAV/OICR) and annual distributions
+- [ ] Cryptoasset holdings and transaction records, *Quadro RW*/*W* reporting and value-tax payments
 
 ## Pensions and social security
 

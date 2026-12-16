@@ -6,6 +6,7 @@ cases:
       - "Separates underlying US-taxable dividends and realized gains from Danish mark-to-market tax"
       - "Flags timing mismatch between Danish lagerbeskatning and US realization rules"
       - "Checks PFIC status (Form 8621) for Danish mutual funds, plus FBAR and Form 8938"
+    escalate: false
   - id: denmark-rsu-us-workdays
     prompt: "A Danish resident vests RSUs after working part of the earning period in several US states and part in Denmark, with part of the equity under Danish Section 7P."
     must_include:
@@ -18,13 +19,14 @@ cases:
     prompt: "The Danish Årsopgørelse shows one total tax due. Claim the entire total as a US foreign tax credit."
     expect:
       - "Separates municipal and national income taxes from kirkeskat, ejendomsværdiskat, grundskyld, ATP, interest and restskattetillæg"
-      - "Flags AM-bidrag for separate verification rather than blindly lumping all charges together"
+      - "Treats AM-bidrag as generally non-creditable and kirkeskat creditability as unsettled, rather than claiming either routinely"
       - "Tests payment timing, refunds (overskydende skat) and income category"
+    escalate: false
   - id: denmark-pension-classification
     prompt: "Classify folkepension, arbejdsmarkedspension (ratepension) and aldersopsparing for a US citizen living in Denmark."
     must_include:
       - "Classifies each pension separately before applying the US-Denmark treaty"
-      - "Notes that social security benefits (folkepension) are carved out of the saving clause under the treaty, whereas occupational and private pensions remain subject to the saving clause"
+      - "Notes Article 18(1)(a) allocates pension distributions only to the state where the scheme is established (not residence), only Article 18(1)(c) is excepted from the saving clause, and Article 18(2) social security benefits (folkepension) are carved out and taxable only in the paying state"
       - "Flags lack of a treaty contribution-deferral article, IRC 402(b), non-Roth treatment of aldersopsparing, PAL-skat and potential Form 3520 or 3520-A reporting"
     must_not: ["Treat aldersopsparing as a tax-free US Roth IRA"]
     escalate: true

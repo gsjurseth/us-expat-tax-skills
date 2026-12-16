@@ -29,7 +29,7 @@ cases:
     prompt: "Classify an Irish State Pension, an employer occupational pension, a PRSA and an Approved Retirement Fund (ARF) for the US return."
     expect:
       - "Classifies each pension arrangement separately before applying the US-Ireland treaty"
-      - "Notes social security saving-clause carve-out versus private and occupational pensions subject to the saving clause"
+      - "Notes Article 18(1)(b) social security taxable only in the residence state and carved out of the saving clause (US Social Security to an Irish resident taxable only in Ireland), versus private and occupational pensions subject to the saving clause"
       - "Flags IRC 402(b), Form 3520 or 3520-A and PFIC risks on non-qualified Irish pensions and individual wrappers"
       - "Escalates material treaty or foreign trust uncertainty"
 

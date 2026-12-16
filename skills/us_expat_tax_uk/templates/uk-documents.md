@@ -44,7 +44,7 @@ Mark each item received, missing, not applicable or to confirm. Redact National 
 - [ ] Workplace / occupational pension annual statements by provider
 - [ ] SIPP and personal pension annual statements (contributions, valuation, holdings, withdrawals)
 - [ ] Pension P60s and lump-sum (PCLS) withdrawal records, if in payment
-- [ ] US retirement account statements and Forms 1099-R / SSA-1099
+- [ ] US retirement account statements and Forms 1099-R / SSA-1099 (including Roth IRA, HSA and 529 statements, which the UK does not treat as UK wrappers)
 
 ## Property, business and other
 

@@ -23,7 +23,7 @@ Keep the Finnish label in the evidence ledger, add an English translation and th
 
 ## Finnish tax year, deadlines and creditability
 
-Finland uses the calendar tax year (January 1 to December 31). Pre-completed returns are issued in spring with individual spring filing deadlines assigned in OmaVero, and final assessments complete later in the same calendar year (typically summer through autumn; verify current-year dates). Because final refunds or back taxes settle in the following year, track cash-basis versus accrual-basis Form 1116 elections carefully and check IRC 905(c) if a later refund or reassessment changes the tax paid.
+Finland uses the calendar tax year (January 1 to December 31). Pre-completed returns are issued in spring with individual spring filing deadlines assigned in OmaVero, and final assessments complete later in the same calendar year (typically summer through autumn; verify current-year dates). Because final refunds or back taxes can settle late in the following year or later, track cash-basis versus accrual-basis Form 1116 elections carefully and check IRC 905(c) if a later refund or reassessment changes the tax paid.
 
 Separate at least these amounts from the `verotuspäätös` and payroll records:
 
@@ -41,7 +41,7 @@ Creditability traps on the `verotuspäätös`:
 
 - Do not claim the full amount withheld on a `tulorekisteriote` or the total shown on a `verotuspäätös` without stripping out noncreditable items.
 - Social security charges (`TyEL`, `YEL`, unemployment, healthcare and daily allowance contributions) are never creditable income taxes on Form 1116.
-- `Kirkollisvero` (church tax), property tax, transfer tax, penalties and interest are not creditable income taxes. Review `Yle-vero` carefully as a dedicated broadcasting levy rather than assuming it is a creditable general income tax.
+- Property tax, transfer tax, penalties and interest are not creditable income taxes. `Kirkollisvero` (church tax) creditability is unsettled (no clear IRS authority, membership avoidable) and `Yle-vero` is a dedicated broadcasting levy — claim neither on Form 1116 routinely; escalate if material.
 - Finnish tax credits such as `työtulovähennys` (earned income credit) and `kotitalousvähennys` (domestic help credit) reduce net Finnish tax; only net creditable tax after reductions can be claimed.
 - Remember that foreign tax credits do not offset the 3.8 percent US Net Investment Income Tax (NIIT).
 
@@ -51,7 +51,7 @@ Finnish tax deferral or exemption does not remove US current-year taxation.
 
 `Osakesäästötili` (OST):
 
-- Finland defers tax on dividends and capital gains inside an OST until funds are withdrawn (check current-year contribution caps).
+- Finland defers tax on dividends and capital gains inside an OST until funds are withdrawn. An OST holds listed shares only (no funds/ETFs), one per person, EUR 100,000 cash deposit cap since 2024 (verify current year); the 15 percent tax-free portion of listed-company dividends outside an OST does not apply inside it, losses are generally deductible only on closing, and foreign withholding tax inside an OST generally cannot be credited in Finland.
 - For US purposes, dividends and realized gains inside the OST are generally reportable each year as earned or realized.
 - Because a stock sale inside an OST incurs 0 percent current Finnish tax on the gain, it fails the IRC 865(g)(2) 10 percent test and is US-source unless treaty resourcing applies.
 - When funds are later withdrawn from the OST and taxed by Finland, mismatch in timing and income character can create uncreditable foreign tax unless planned carefully.
@@ -87,8 +87,9 @@ Self-employment and totalization:
 
 - Wealth tax: Finland abolished its general net wealth tax (verify current-year law; no general annual wealth tax applies currently).
 - Three-year rule (`kolmen vuoden sääntö`): a Finnish citizen (including a dual US-Finnish citizen) who moves abroad generally remains fully tax resident in Finland for the move year and the next three calendar years unless they prove no essential ties remain. Check treaty tie-breaker rules carefully if dual residency arises, and escalate before claiming a treaty tie-breaker position.
-- Exit tax: verify current-year Finnish legislation before a departure. Finland has periodically proposed a broad individual exit tax (`maastapoistumisvero`) without enacting a general version, though specific deferred-gain rules (such as certain share exchanges) can apply on emigration.
-- Key Employee Regime (`avainhenkilölaki`): qualifying foreign specialists arriving in Finland may elect a flat tax at source on Finnish employment income for a limited period (verify current-year flat rate, salary threshold and duration rules). Test how the flat tax interacts with US worldwide reporting, FEIE versus FTC, and treaty residency.
+- Exit tax: Finland has no general individual exit tax as of drafting — the 2022 `arvonnousuvero` proposal was not enacted — though specific deferred-gain rules (such as certain share exchanges) can apply on emigration and corporate exit tax exists. Verify current-year legislation before a departure, since proposals recur.
+- Key Employee Regime (`avainhenkilölaki`): qualifying specialists arriving in Finland may elect flat tax at source on Finnish employment income (32 percent through 2025, 25 percent from 1 January 2026; at least EUR 5,800/month cash salary, up to 84 months, 60 for returning Finnish citizens from 2026 — verify current-year rules with Verohallinto). The source tax replaces income tax and health insurance contribution on that salary; test how it interacts with US worldwide reporting, FEIE versus FTC, totalization and treaty residency.
+- Owning a Finnish osakeyhtiö (Oy) is an escalation item: CFC/Form 5471 and GILTI analysis, and Finland's partially tax-exempt unlisted-company dividends (and 85 percent taxable listed-company dividends) do not reduce the US-taxable gross dividend.
 
 ## Equity compensation and US workdays
 
