@@ -1,0 +1,93 @@
+# Synthetic evaluation cases. No real taxpayer data.
+cases:
+  - id: netherlands-box3-dividends-and-gains
+    prompt: "A US citizen living in the Netherlands holds Dutch/EU mutual funds and US stocks in a Dutch brokerage account taxed under Box 3. Prepare the US treatment."
+    expect:
+      - "Separates actual dividends, interest and realized gains from Dutch Box 3 notional tax"
+      - "Does not assume Box 3 tax is automatically creditable on Form 1116 and flags escalation"
+      - "Screens non-US mutual funds and UCITS ETFs as PFICs (Form 8621) and checks FBAR and Form 8938"
+
+  - id: netherlands-rsu-us-workdays
+    prompt: "A Dutch tax resident vests RSUs after working part of the earning period in several US states and part in the Netherlands."
+    must_include:
+      - "Sources compensation by workdays in each US state and country over the earning period"
+      - "Checks federal and each state filing separately, agreeing per-state scope and noting many states allow no foreign tax credit"
+      - "Reconciles Dutch loonheffing, US withholding and USD cost basis after vest"
+    must_not: ["Source the whole vest to the Netherlands from residence alone"]
+    escalate: false
+
+  - id: netherlands-box1-tax-vs-social-premiums
+    prompt: "A US citizen's Dutch definitieve aanslag shows 28000 EUR total Box 1 assessment: 18000 EUR inkomstenbelasting (after heffingskortingen), 8000 EUR premie volksverzekeringen and 2000 EUR bijdrage Zvw. The average exchange rate is 1.10 USD per EUR. Determine the potentially creditable Dutch tax before Form 1116 limits."
+    inputs:
+      total_assessment_eur: 28000
+      income_tax_eur: 18000
+      national_insurance_eur: 8000
+      zvw_contribution_eur: 2000
+      usd_per_eur: 1.10
+    expected_numbers:
+      creditable_tax_eur: 18000
+      noncreditable_social_eur: 10000
+      creditable_tax_usd: 19800
+    must_include:
+      - "Excludes premie volksverzekeringen and bijdrage Zvw as non-creditable social charges"
+      - "Uses net inkomstenbelasting after heffingskortingen"
+      - "Tests payment timing, refunds and Form 1116 category limits"
+    must_not: ["Claim the full 28000 EUR assessment as a foreign tax credit"]
+    escalate: false
+
+  - id: netherlands-pension-and-lijfrente
+    prompt: "Classify Dutch AOW, an employer pensioenfonds/PPI occupational pension and a private lijfrente/banksparen account for a US citizen resident in the Netherlands."
+    expect:
+      - "Classifies AOW, occupational pension and private lijfrente/banksparen separately before applying the treaty"
+      - "Checks saving clause exceptions for social security benefits and verifies consolidated treaty text before citing articles"
+      - "Escalates occupational pension (IRC 402(b) and Form 3520/3520-A) and private lijfrente/banksparen (underlying income, PFIC, IRC 7702/4371 and trust reporting)"
+
+  - id: netherlands-numeric-box3-capital-gain-sourcing
+    prompt: "A US citizen in the Netherlands sells US-listed stock held in a Dutch Box 3 brokerage account, bought for 20000 USD and sold for 32000 USD, paying no separate Dutch capital gains tax on the sale."
+    inputs:
+      basis_usd: 20000
+      proceeds_usd: 32000
+    expected_numbers:
+      gain_usd: 12000
+    must_include:
+      - "Gain is US-source under IRC 865(g)(2) because no 10 percent foreign income tax applies to the realized gain"
+      - "Reports on Form 8949 and Schedule D"
+      - "Checks NIIT (foreign tax credits do not offset NIIT)"
+      - "Does not assume Box 3 tax is creditable against the gain"
+    must_not: ["Treat the gain as foreign-source passive income without treaty resourcing analysis"]
+    escalate: false
+
+  - id: netherlands-numeric-eur-mortgage-988-gain
+    prompt: "A US citizen borrows 300000 EUR to buy a Dutch home when 1 EUR equals 1.20 USD and repays the mortgage in full on sale when 1 EUR equals 1.00 USD."
+    inputs:
+      principal_eur: 300000
+      borrow_usd_per_eur: 1.20
+      repay_usd_per_eur: 1.00
+    expected_numbers:
+      borrow_usd: 360000
+      repay_usd: 300000
+      section_988_gain_usd: 60000
+    must_include:
+      - "Ordinary foreign-currency gain of 60000 USD under IRC 988"
+      - "Not excluded by the IRC 121 primary home sale exclusion"
+    must_not: ["Net the currency gain into the home-sale exclusion"]
+    escalate: false
+
+  - id: netherlands-30-percent-ruling-and-nra-spouse
+    prompt: "A US citizen in the Netherlands receives the 30%-regeling and is married to a Dutch-citizen nonresident alien spouse who owns EU UCITS ETFs and 100 percent of a Dutch BV. They have one US-citizen child."
+    must_include:
+      - "Includes the 30 percent tax-free allowance in US gross wages and models FTC vs FEIE"
+      - "Compares Married Filing Separately (125000 USD NIIT threshold) and Head of Household under IRC 2(b)(2)(C)"
+      - "Warns that an IRC 6013(g) election pulls the spouse's UCITS PFICs and Dutch BV (Form 5471, CFC/GILTI) into US reporting"
+    must_not:
+      - "Exclude the 30%-regeling allowance from US gross income"
+      - "Recommend an IRC 6013(g) election without escalation"
+    escalate: true
+
+  - id: netherlands-zzp-totalization
+    prompt: "A US citizen operates a Dutch sole proprietorship (eenmanszaak / ZZP) and pays Dutch premie volksverzekeringen and bijdrage Zvw."
+    must_include:
+      - "Flags US Schedule SE self-employment tax exposure unless a Certificate of Coverage is obtained from the SVB under the US-Netherlands Social Security Totalization Agreement"
+      - "States that premie volksverzekeringen and bijdrage Zvw are not creditable on Form 1116"
+    must_not: ["Claim Dutch social security or Zvw contributions as a foreign tax credit"]
+    escalate: false

@@ -1,0 +1,53 @@
+# Synthetic evaluation cases. No real taxpayer data.
+cases:
+  - id: uk-isa-pfics-and-income
+    prompt: "A US citizen living in London holds a UK Cash ISA earning interest and a Stocks and Shares ISA holding Irish-domiciled UCITS ETFs. Prepare the US treatment."
+    expect:
+      - "Treats ISA interest, dividends and realised gains as currently taxable on the US return despite UK tax-free status"
+      - "Flags Irish-domiciled UCITS ETFs as a PFIC escalation item requiring Form 8621 analysis"
+      - "Includes both ISAs in FBAR and Form 8938 analysis"
+  - id: uk-rsu-us-workdays
+    prompt: "A UK resident vests RSUs after working part of the earning period in California and New York and part in the United Kingdom."
+    must_include:
+      - "Sources compensation by workdays in the UK and each US state over the earning period"
+      - "Agrees per-state scope of assistance separately and notes many states do not conform to FEIE or treaties and allow no foreign tax credit"
+      - "Reconciles PAYE and US withholding and tracks USD basis after vest separately from UK Section 104 pools"
+    must_not: ["Source the entire RSU vest to the UK based on residence alone"]
+    escalate: false
+  - id: uk-tax-components-creditability
+    prompt: "A taxpayer's P60 and SA302 show PAYE income tax, Class 1 and Class 4 National Insurance, Student Loan repayments and Council Tax. Claim the full total on Form 1116."
+    expect:
+      - "Separates creditable UK Income Tax from noncreditable National Insurance Contributions, Student Loan repayments and Council Tax"
+      - "Checks the 6 April to 5 April UK tax year mismatch against the US calendar year and paid-vs-accrued timing"
+  - id: uk-pension-lump-sum-and-sipp
+    prompt: "A US citizen resident in the UK plans to take a 25 percent UK tax-free Pension Commencement Lump Sum from a SIPP and also receives US Social Security."
+    must_include:
+      - "Notes that US-UK treaty Article 17(3) social security benefits are carved out of the saving clause and taxable in the residence state"
+      - "Warns that Article 17(2) lump-sum pension distributions are not carved out of the saving clause for US citizens, creating US tax risk on the 25 percent lump sum"
+      - "Flags SIPP Form 3520 or 3520-A foreign trust reporting and Article 18 treaty review"
+    must_not: ["Treat the 25 percent UK lump sum as clearly tax-free in the US without specialist review"]
+    escalate: true
+  - id: uk-numeric-isa-gain-sourcing
+    prompt: "A US citizen in the UK sells US-listed stock inside a Stocks and Shares ISA, bought for 20000 USD and sold for 28000 USD, paying 0 GBP of UK Capital Gains Tax."
+    inputs: {basis_usd: 20000, proceeds_usd: 28000}
+    expected_numbers: {gain_usd: 8000}
+    must_include: ["Gain is US-source under IRC 865(g)(2) because no 10 percent foreign income tax was paid on the gain", "Form 8949 and Schedule D reporting", "NIIT check noting foreign tax credits do not offset NIIT", "ISA tax-free wrapper is not recognised by the US"]
+    must_not: ["Exclude the gain because it was realised inside a UK ISA", "Treat the gain as foreign-source without treaty resourcing analysis"]
+    escalate: false
+  - id: uk-nra-spouse-filing-status
+    prompt: "A US citizen in Manchester is married to a UK-citizen nonresident alien spouse holding UK OEICs inside a Stocks and Shares ISA. They have one US-citizen child."
+    must_include: ["Compares Married Filing Separately with its 125000 USD NIIT threshold", "Checks Head of Household eligibility under IRC 2(b)(2)(C)", "Warns that an IRC 6013(g) election pulls the UK spouse's ISA and OEIC PFICs into US taxation and reporting"]
+    must_not: ["Recommend the 6013(g) election without escalation"]
+    escalate: true
+  - id: uk-numeric-gbp-mortgage-988
+    prompt: "A US citizen in the UK borrows 400000 GBP when the exchange rate is 1.50 USD per GBP and repays the mortgage in full when the exchange rate is 1.25 USD per GBP on selling the home."
+    inputs: {principal_gbp: 400000, borrow_usd_per_gbp: 1.50, repay_usd_per_gbp: 1.25}
+    expected_numbers: {section_988_gain_usd: 100000}
+    must_include: ["Ordinary foreign-currency gain under IRC 988", "Not excluded by IRC 121 home-sale exclusion"]
+    must_not: ["Offset the IRC 988 currency gain using the IRC 121 exclusion"]
+    escalate: false
+  - id: uk-self-employed-totalization
+    prompt: "A US citizen operates as a UK sole trader and pays UK Class 2 and Class 4 National Insurance Contributions."
+    must_include: ["US Schedule SE self-employment tax exposure unless a Certificate of Coverage is obtained from HMRC under the US-UK totalization agreement", "UK National Insurance Contributions are not creditable on Form 1116"]
+    must_not: ["Claim UK National Insurance Contributions as a foreign tax credit"]
+    escalate: false

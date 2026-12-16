@@ -1,0 +1,75 @@
+# Synthetic evaluation cases. No real taxpayer data.
+cases:
+  - id: switzerland-pillar-3a-funds
+    prompt: "A US citizen living in Zurich contributes to a Pillar 3a bank account invested in Swiss mutual funds and deducts the contribution on the Swiss return. Prepare the US treatment."
+    expect:
+      - "Does not deduct the Pillar 3a contribution on the US return"
+      - "Includes underlying interest, dividends and realized gains as current US income"
+      - "Flags the Swiss mutual funds inside Pillar 3a for PFIC analysis on Form 8621"
+      - "Checks FBAR, Form 8938 and potential Form 3520 or 3520-A trust reporting"
+
+  - id: switzerland-rsu-us-workdays
+    prompt: "A Swiss tax resident vests RSUs after working part of the earning period in two US states and part in Switzerland."
+    must_include:
+      - "Sources compensation by workdays in Switzerland and each US state over the earning period"
+      - "Checks US federal and each state filing separately, noting many states allow no foreign tax credit and do not conform to FEIE or treaties"
+      - "Agrees explicit scope of assistance per jurisdiction before filing or paying"
+      - "Reconciles Swiss and US withholding and tracks cost basis after vest"
+    must_not: ["Source the whole vest to Switzerland from residence alone"]
+    escalate: false
+
+  - id: switzerland-tax-bill-components
+    prompt: "The cantonal and federal final tax notice (Veranlagungsverfügung) shows one combined amount covering federal income tax, cantonal income tax, wealth tax (Vermögenssteuer), church tax and late interest. Claim the full total on Form 1116."
+    expect:
+      - "Separates creditable federal, cantonal and municipal income tax from non-creditable wealth tax, church tax and interest"
+      - "Tests payment timing, cash vs accrual method, refunds and IRC 905(c) redeterminations"
+      - "Checks income category allocation on Form 1116"
+
+  - id: switzerland-pillar-classification
+    prompt: "Classify Pillar 1 (AHV/AVS), a Pillar 2 employer pension (BVG/LPP) plus a vested benefits account (Freizügigkeitskonto), and a Pillar 3b Swiss endowment life insurance policy for a US citizen resident in Switzerland."
+    must_include:
+      - "Classifies each pillar and policy separately before applying domestic or treaty rules"
+      - "Flags Pillar 2 employer contributions and vested benefits accounts for IRC 402(b) and Form 3520 or 3520-A escalation"
+      - "Flags Pillar 3b insurance for IRC 7702 and 7702(g), Form 720 1 percent excise tax under IRC 4371 unless treaty-exempted, and PFIC look-through"
+      - "Verifies US-Switzerland treaty text and saving clause before citing pension or social security articles"
+    must_not: ["Treat Swiss Pillar 2 or Pillar 3b as automatically US tax-deferred like a 401(k) or qualified US life insurance policy"]
+    escalate: true
+
+  - id: switzerland-numeric-capital-gain-sourcing
+    prompt: "A US citizen in Geneva sells publicly traded shares in a Swiss brokerage account, bought for 20000 USD and sold for 32000 USD, paying 0 USD Swiss capital gains tax because private capital gains are exempt in Switzerland."
+    inputs: {basis_usd: 20000, proceeds_usd: 32000, swiss_capital_gains_tax_usd: 0}
+    expected_numbers: {gain_usd: 12000}
+    must_include:
+      - "Gain is US-source under IRC 865(g)(2) because less than 10 percent foreign income tax is paid on the gain"
+      - "Form 8949 and Schedule D reporting"
+      - "NIIT check and note that foreign tax credits do not offset NIIT"
+      - "Swiss wealth tax is not a creditable income tax against the gain"
+    must_not: ["Treat the gain as foreign-source in the Form 1116 passive category"]
+    escalate: false
+
+  - id: switzerland-nra-spouse-pillar3a
+    prompt: "A US citizen in Basel is married to a Swiss-citizen nonresident alien spouse who holds Pillar 3a accounts and Swiss mutual funds. They have one US-citizen child."
+    must_include:
+      - "Compares Married Filing Separately and its 125000 USD NIIT threshold"
+      - "Checks Head of Household eligibility under IRC 2(b)(2)(C)"
+      - "Warns that an IRC 6013(g) election pulls the nonresident spouse's worldwide income, Pillar 3a and PFICs into US reporting"
+    must_not: ["Recommend the IRC 6013(g) election without escalation"]
+    escalate: true
+
+  - id: switzerland-numeric-chf-mortgage-988
+    prompt: "A US citizen borrows 500000 CHF at 0.80 CHF per USD to buy a Swiss primary residence and repays the principal at 1.00 CHF per USD when refinancing."
+    inputs: {principal_chf: 500000, borrow_chf_per_usd: 0.80, repay_chf_per_usd: 1.00}
+    expected_numbers: {section_988_gain_usd: 125000}
+    must_include:
+      - "Ordinary foreign-currency gain under IRC 988"
+      - "Not excluded by the IRC 121 primary residence exclusion"
+    must_not: ["Net the currency gain into the home-sale exclusion"]
+    escalate: false
+
+  - id: switzerland-self-employed-totalization
+    prompt: "A US citizen runs a Swiss sole proprietorship (Einzelfirma) in Zug and pays Swiss AHV, IV and EO self-employment social contributions."
+    must_include:
+      - "US Schedule SE self-employment tax exposure unless a Certificate of Coverage is obtained under the US-Switzerland totalization agreement"
+      - "Swiss AHV, IV and EO contributions are not creditable on Form 1116"
+    must_not: ["Claim Swiss social security contributions as a foreign tax credit"]
+    escalate: false

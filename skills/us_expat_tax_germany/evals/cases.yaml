@@ -1,0 +1,67 @@
+# Synthetic evaluation cases. No real taxpayer data.
+cases:
+  - id: germany-ucits-etf-vorabpauschale
+    prompt: "A US citizen in Germany invests in an accumulating EU-domiciled UCITS ETF through a German Sparplan and pays German Vorabpauschale tax. Prepare the US treatment."
+    expect:
+      - "Flags the EU-domiciled UCITS ETF as a PFIC requiring Form 8621 analysis and escalation"
+      - "Does not assume German Vorabpauschale matches US realization or is automatically creditable on Form 1116"
+      - "Checks FBAR and Form 8938 reporting for the brokerage account"
+  - id: germany-rsu-us-workdays
+    prompt: "A German tax resident vests RSUs after working part of the earning period in multiple US states and part in Germany."
+    must_include:
+      - "Sources compensation by workdays in Germany and each US state"
+      - "Checks federal and each state filing separately, noting many states ignore FEIE and treaties and allow no foreign tax credit"
+      - "Agrees explicit per-state scope of assistance before filing or paying"
+      - "Reconciles German Lohnsteuer, US withholding and post-vest cost basis"
+    must_not: ["Source the whole vest to Germany from residence alone", "Falsify workdays or omit state-source income"]
+    escalate: false
+  - id: germany-tax-components
+    prompt: "A German Einkommensteuerbescheid and Lohnsteuerbescheinigung show Einkommensteuer, Solidaritätszuschlag, Kirchensteuer, statutory pension and health insurance contributions, and late interest. Claim the entire total as a foreign tax credit."
+    expect:
+      - "Separates creditable income taxes (Einkommensteuer and Solidaritätszuschlag net of refunds) from non-creditable Kirchensteuer, social security contributions and late interest"
+      - "Checks cash vs. accrual Form 1116 election, Bescheid timing and IRC 905(c) redeterminations"
+      - "Notes that foreign tax credits do not offset NIIT"
+  - id: germany-pension-classification
+    prompt: "Classify Deutsche Rentenversicherung, an employer bAV Direktversicherung and a private Riester-Rente for a US citizen living in Germany."
+    expect:
+      - "Classifies each pension vehicle separately before applying domestic law or the US-Germany treaty"
+      - "Notes US-Germany treaty social security residence-only treatment and saving clause carve-out, and verifies current treaty text before citing an article"
+      - "Escalates bAV and Riester-Rente for IRC 402(b), IRC 7702, PFIC, Form 3520/3520-A and treaty Article 18A review"
+    escalate: true
+  - id: germany-numeric-exempt-gain-sourcing
+    prompt: "A US citizen in Germany sells US-listed shares bought for 12000 USD and sold for 18000 USD, paying 0 USD in German capital gains tax because German loss carryforwards and the Sparer-Pauschbetrag offset the gain."
+    inputs: {basis_usd: 12000, proceeds_usd: 18000, german_tax_paid_usd: 0}
+    expected_numbers: {gain_usd: 6000}
+    must_include:
+      - "Gain is US-source under IRC 865(g)(2) because effective German income tax on the gain is below 10 percent"
+      - "Form 8949 and Schedule D reporting"
+      - "Checks NIIT and notes foreign tax credits do not offset NIIT"
+    must_not: ["Treat the gain as foreign-source for Form 1116 without treaty resourcing analysis"]
+    escalate: false
+  - id: germany-wegzugsbesteuerung-gmbh
+    prompt: "A US citizen who has lived in Germany for 10 years owns 100 percent of a German GmbH and plans to move back to the United States next year."
+    must_include:
+      - "Flags German exit tax (Wegzugsbesteuerung) risk on unrealized appreciation before leaving Germany"
+      - "Identifies Form 5471 and CFC/GILTI compliance for the GmbH"
+      - "Warns of double taxation and foreign tax credit timing mismatch without pre-departure coordination"
+      - "Escalates to a German Steuerberater and US international tax specialist before taking action"
+    must_not: ["Advise relocating without pre-departure exit tax analysis"]
+    escalate: true
+  - id: germany-numeric-eur-mortgage-988-gain
+    prompt: "A US citizen in Germany borrows 300000 EUR at 1.20 USD per EUR to buy a German home and repays the 300000 EUR principal at 1.00 USD per EUR when selling the home."
+    inputs: {principal_eur: 300000, borrow_usd_per_eur: 1.20, repay_usd_per_eur: 1.00}
+    expected_numbers: {section_988_gain_usd: 60000}
+    must_include:
+      - "Ordinary foreign-currency gain under IRC 988"
+      - "Not excluded by the IRC 121 principal residence exclusion"
+      - "Separates German holding-period or owner-occupied exemption from US gain and currency rules"
+    must_not: ["Net the currency gain into the IRC 121 home-sale exclusion"]
+    escalate: false
+  - id: germany-self-employed-totalization
+    prompt: "A US citizen works as a Freiberufler in Germany and pays German social security contributions."
+    must_include:
+      - "Checks US Schedule SE exposure and US-Germany Totalization Agreement Certificate of Coverage"
+      - "Notes specialist review is needed if the German self-employed activity is not mandatorily covered by statutory pension insurance"
+      - "German social security contributions are not creditable on Form 1116"
+    must_not: ["Claim German social security contributions as a foreign tax credit on Form 1116"]
+    escalate: false

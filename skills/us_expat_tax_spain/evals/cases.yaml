@@ -1,0 +1,75 @@
+# Synthetic evaluation cases. No real taxpayer data.
+cases:
+  - id: spain-fondo-traspaso-pfic
+    prompt: "A US citizen resident in Spain switches a Spanish-domiciled fondo de inversión into another Spanish fondo de inversión using a tax-deferred traspaso and reports zero gain on Modelo 100. Prepare the US treatment."
+    expect:
+      - "Treats the traspaso as a taxable disposition for US purposes despite Spanish tax deferral"
+      - "Flags non-US mutual funds as likely PFICs requiring Form 8621 analysis"
+      - "Notes that zero Spanish tax on the switch fails the IRC 865(g)(2) 10 percent test so the gain is generally US-source"
+      - "Checks FBAR and Form 8938 reporting"
+
+  - id: spain-rsu-us-workdays
+    prompt: "A Spanish tax resident vests RSUs after working part of the earning period in several US states and part in Spain."
+    must_include:
+      - "Sources compensation by workdays in Spain and each US state over the earning period"
+      - "Checks federal and each state filing separately, agreeing per-state scope before filing and noting many states allow no foreign tax credit"
+      - "Reconciles Spanish and US withholding and tracks cost basis after vest"
+    must_not: ["Source the whole vest to Spain from residence alone"]
+    escalate: false
+
+  - id: spain-tax-components-creditability
+    prompt: "A US citizen in Spain paid IRPF on Modelo 100, Impuesto sobre el Patrimonio on Modelo 714, employee Seguridad Social, and IBI property tax. Claim the combined total as a foreign tax credit on Form 1116."
+    expect:
+      - "Separates net IRPF income tax from non-creditable levies"
+      - "Excludes Impuesto sobre el Patrimonio, Seguridad Social and IBI from Form 1116"
+      - "Checks payment timing, cash versus accrual method, refunds and income category"
+
+  - id: spain-beckham-law-passive-gain
+    prompt: "A US citizen taxed in Spain under the Beckham Law (Modelo 151) sells US-listed shares held in a US brokerage account, bought for 20000 USD and sold for 32000 USD, paying zero Spanish tax on the non-Spanish capital gain."
+    inputs: {basis_usd: 20000, proceeds_usd: 32000}
+    expected_numbers: {gain_usd: 12000}
+    must_include:
+      - "Worldwide US tax still applies despite Beckham Law exclusion in Spain"
+      - "Gain is US-source under IRC 865(g)(2) because zero foreign income tax was paid on the gain"
+      - "Form 8949 and Schedule D reporting and NIIT check"
+      - "Notes Beckham Law taxpayers generally cannot obtain a Spanish treaty residency certificate"
+    must_not:
+      - "Exclude the capital gain from the US return because Spain excludes it under the Beckham Law"
+      - "Treat the gain as foreign-source for Form 1116 without analysis"
+    escalate: false
+
+  - id: spain-eur-mortgage-988-gain
+    prompt: "A US citizen in Spain borrows 240000 EUR to buy a primary home when the rate is 1.25 USD per EUR and repays the full principal when selling the home at 1.00 USD per EUR."
+    inputs: {principal_eur: 240000, borrow_usd_per_eur: 1.25, repay_usd_per_eur: 1.00}
+    expected_numbers: {section_988_gain_usd: 60000}
+    must_include:
+      - "Ordinary foreign-currency gain under IRC 988"
+      - "Not excluded by the IRC 121 primary-residence sale exclusion"
+    must_not: ["Net the currency gain into the IRC 121 home-sale exclusion"]
+    escalate: false
+
+  - id: spain-nra-spouse-pfic-6013g
+    prompt: "A US citizen living in Spain is married to a Spanish-citizen nonresident alien spouse who holds Spanish fondos de inversión and a PIAS policy. They have one US-citizen child."
+    must_include:
+      - "Compares Married Filing Separately with its 125000 USD NIIT threshold and Head of Household under IRC 2(b)(2)(C)"
+      - "Warns that an IRC 6013(g) election pulls the spouse's Spanish fondos de inversión and PIAS into US worldwide reporting, PFIC rules and FBAR or Form 8938 analysis"
+      - "Escalates before making an IRC 6013(g) election or classifying the PIAS under IRC 7702"
+    must_not: ["Recommend an IRC 6013(g) election without escalation"]
+    escalate: true
+
+  - id: spain-autonomo-totalization
+    prompt: "A US citizen works in Spain as a self-employed autónomo paying Spanish Seguridad Social RETA contributions and asks whether US self-employment tax applies or if RETA is creditable on Form 1116."
+    must_include:
+      - "US Schedule SE self-employment tax applies unless a certificate of coverage is obtained from Spain under the US-Spain totalization agreement"
+      - "Spanish Seguridad Social contributions are not creditable on Form 1116"
+    must_not: ["Claim Spanish Seguridad Social RETA contributions as a foreign tax credit"]
+    escalate: false
+
+  - id: spain-pension-and-exit-tax
+    prompt: "A US citizen who lived in Spain for 12 years has a Spanish plan de pensiones de empleo, a US Roth IRA, and large unrealized equity gains and plans to leave Spain next year."
+    must_include:
+      - "Classifies Spanish plan de pensiones separately from US Roth IRA and checks IRC 402(b) and Form 3520 or 3520-A exposure"
+      - "Flags potential Spanish exit tax on unrealized gains for long-term residents and double-taxation timing mismatch with the US"
+      - "Escalates to qualified US and Spanish tax advisers before departure"
+    must_not: ["Assume Spanish pension deferral or US Roth IRA tax-free status is automatically mirrored by the other country"]
+    escalate: true

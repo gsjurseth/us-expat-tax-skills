@@ -1,6 +1,6 @@
 # US Expat Tax Skills
 
-> Open-source AI agent skills for US expatriate federal tax preparation and FBAR from source documents, with country overlays (Sweden first). Apache-2.0. Not tax advice; taxpayer reviews, signs and submits.
+> Open-source AI agent skills for US expatriate federal tax preparation and FBAR from source documents, with country overlays for Sweden and draft overlays for United Kingdom, Germany, France, Netherlands, Spain, Portugal, Italy, Ireland, Switzerland, Norway, Denmark, Finland. Apache-2.0. Not tax advice; taxpayer reviews, signs and submits.
 
 Repository: https://github.com/gsjurseth/us-expat-tax-skills
 Website: https://gsjurseth.github.io/us-expat-tax-skills/
@@ -11,6 +11,30 @@ Website: https://gsjurseth.github.io/us-expat-tax-skills/
   Raw: https://raw.githubusercontent.com/gsjurseth/us-expat-tax-skills/main/skills/us_expat_tax/SKILL.md
 - us_expat_tax_sweden: Sweden overlay. Skatteverket documents, creditable Swedish taxes, ISK/kapitalforsakring, pensions, treaty, RSU sourcing, state workday exposure.
   Raw: https://raw.githubusercontent.com/gsjurseth/us-expat-tax-skills/main/skills/us_expat_tax_sweden/SKILL.md
+- us_expat_tax_uk: United Kingdom overlay (draft, community review welcome). HMRC documents, ISA/SIPP wrappers, 6 April tax year, FIG regime.
+  Raw: https://raw.githubusercontent.com/gsjurseth/us-expat-tax-skills/main/skills/us_expat_tax_uk/SKILL.md
+- us_expat_tax_germany: Germany overlay (draft, community review welcome). Finanzamt documents, bAV/Riester/Ruerup pensions, Vorabpauschale, exit tax.
+  Raw: https://raw.githubusercontent.com/gsjurseth/us-expat-tax-skills/main/skills/us_expat_tax_germany/SKILL.md
+- us_expat_tax_france: France overlay (draft, community review welcome). DGFiP documents, PEA and assurance-vie, prelevements sociaux, IFI.
+  Raw: https://raw.githubusercontent.com/gsjurseth/us-expat-tax-skills/main/skills/us_expat_tax_france/SKILL.md
+- us_expat_tax_netherlands: Netherlands overlay (draft, community review welcome). Belastingdienst documents, Box 3 deemed return, 30 percent ruling.
+  Raw: https://raw.githubusercontent.com/gsjurseth/us-expat-tax-skills/main/skills/us_expat_tax_netherlands/SKILL.md
+- us_expat_tax_spain: Spain overlay (draft, community review welcome). Agencia Tributaria documents, Modelo 720, Beckham regime, wealth tax.
+  Raw: https://raw.githubusercontent.com/gsjurseth/us-expat-tax-skills/main/skills/us_expat_tax_spain/SKILL.md
+- us_expat_tax_portugal: Portugal overlay (draft, community review welcome). AT documents, NHR/IFICI regimes, PPR wrappers.
+  Raw: https://raw.githubusercontent.com/gsjurseth/us-expat-tax-skills/main/skills/us_expat_tax_portugal/SKILL.md
+- us_expat_tax_italy: Italy overlay (draft, community review welcome). Agenzia delle Entrate documents, flat-tax regime, IVAFE/IVIE, PIR.
+  Raw: https://raw.githubusercontent.com/gsjurseth/us-expat-tax-skills/main/skills/us_expat_tax_italy/SKILL.md
+- us_expat_tax_ireland: Ireland overlay (draft, community review welcome). Revenue documents, PRSA pensions, 8-year deemed disposal.
+  Raw: https://raw.githubusercontent.com/gsjurseth/us-expat-tax-skills/main/skills/us_expat_tax_ireland/SKILL.md
+- us_expat_tax_switzerland: Switzerland overlay (draft, community review welcome). cantonal documents, Pillars 2 and 3a, wealth tax.
+  Raw: https://raw.githubusercontent.com/gsjurseth/us-expat-tax-skills/main/skills/us_expat_tax_switzerland/SKILL.md
+- us_expat_tax_norway: Norway overlay (draft, community review welcome). Skatteetaten documents, ASK wrapper, wealth and exit tax.
+  Raw: https://raw.githubusercontent.com/gsjurseth/us-expat-tax-skills/main/skills/us_expat_tax_norway/SKILL.md
+- us_expat_tax_denmark: Denmark overlay (draft, community review welcome). Skattestyrelsen documents, ASK and pension wrappers, exit tax.
+  Raw: https://raw.githubusercontent.com/gsjurseth/us-expat-tax-skills/main/skills/us_expat_tax_denmark/SKILL.md
+- us_expat_tax_finland: Finland overlay (draft, community review welcome). Vero documents, equity savings account, exit tax.
+  Raw: https://raw.githubusercontent.com/gsjurseth/us-expat-tax-skills/main/skills/us_expat_tax_finland/SKILL.md
 - us_expat_tax_efiling: filing routes, per-jurisdiction opt-in, human-entered submission packet, confirmation tracking.
   Raw: https://raw.githubusercontent.com/gsjurseth/us-expat_tax-skills/main/skills/us_expat_tax_efiling/SKILL.md
 
@@ -27,3 +51,7 @@ Website: https://gsjurseth.github.io/us-expat-tax-skills/
 ## Key topics
 
 US citizen abroad, FBAR, Form 8938, Form 1116 foreign tax credit, Form 2555 FEIE, Form 8960 NIIT, Form 8949/Schedule D, PFIC Form 8621, US-Sweden tax treaty, ISK, Skatteverket slutskattebesked.
+
+## Support
+
+Free and open source (Apache-2.0). If it saved someone a tax-consultant bill, they can support it via GitHub Sponsors: https://github.com/sponsors/gsjurseth

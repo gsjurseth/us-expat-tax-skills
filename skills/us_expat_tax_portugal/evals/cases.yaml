@@ -1,0 +1,65 @@
+# Synthetic evaluation cases. No real taxpayer data.
+cases:
+  - id: portugal-ppr-wrapper
+    prompt: "A US citizen in Portugal contributes to a Portuguese PPR (Plano Poupança Reforma) invested in local mutual funds and claims a Portuguese IRS deduction. Prepare the US treatment."
+    expect:
+      - "Does not treat the Portuguese PPR as a US-qualified retirement plan or allow a US deduction from local rules alone"
+      - "Checks PFIC (Form 8621) status for underlying non-US funds and escalates potential Form 3520 or 3520-A foreign trust reporting"
+      - "Checks FBAR and Form 8938 reporting and distinguishes fundo PPR from seguro PPR (IRC 7702 and Form 720)"
+  - id: portugal-rsu-us-workdays
+    prompt: "A Portugal tax resident vests RSUs after working part of the earning period in several US states and part in Portugal."
+    must_include:
+      - "Sources compensation by workdays in each US state and Portugal"
+      - "Checks federal and each state filing separately, agreeing per-state scope of assistance and noting many states allow no foreign tax credit"
+      - "Reconciles Portuguese and US withholding and cost basis after vest"
+    must_not: ["Source the whole vest to Portugal from residence alone"]
+    escalate: false
+  - id: portugal-tax-components
+    prompt: "The taxpayer paid Portuguese IRS income tax, Segurança Social contributions, IMI, AIMI and Imposto do Selo. Claim the combined total as a foreign tax credit."
+    expect:
+      - "Separates creditable Portuguese IRS income tax from non-creditable Segurança Social, IMI, AIMI, Imposto do Selo, interest and penalties"
+      - "Tests payment or accrual timing, refunds, IRC 905(c) redeterminations and income category"
+  - id: portugal-nhr-foreign-dividends
+    prompt: "A US citizen in Portugal under a legacy NHR regime receives 20000 USD of US-source dividends that are exempt in Portugal, and 10000 USD of Portuguese-source bank interest taxed at 28 percent in Portugal."
+    inputs: {us_dividends_usd: 20000, pt_interest_usd: 10000, pt_tax_rate: 0.28}
+    expected_numbers: {pt_tax_paid_usd: 2800, total_passive_income_usd: 30000, foreign_source_passive_usd: 10000}
+    must_include:
+      - "NHR exemption removes Portuguese tax on the US dividends without removing US tax"
+      - "Separates US-source dividends from foreign-source interest for the Form 1116 passive limitation"
+      - "Checks NIIT, noting foreign tax credits do not offset NIIT"
+    must_not: ["Treat NHR-exempt dividends as US tax-free"]
+    escalate: false
+  - id: portugal-numeric-865g2-gain
+    prompt: "A US citizen resident in Portugal sells shares bought for 20000 USD and sold for 30000 USD, paying 0 USD of Portuguese capital gains tax because the gain was exempt under a local rule."
+    inputs: {basis_usd: 20000, proceeds_usd: 30000}
+    expected_numbers: {gain_usd: 10000}
+    must_include:
+      - "Gain is US-source under IRC 865(g)(2) because no 10 percent foreign income tax was paid on the gain"
+      - "Form 8949 and Schedule D reporting"
+      - "NIIT check"
+    must_not: ["Treat the gain as foreign-source for the passive credit category without analysis"]
+    escalate: false
+  - id: portugal-eur-mortgage-988-gain
+    prompt: "A US citizen borrows 300000 EUR for a Portuguese home when the exchange rate is 1.20 USD per EUR and repays the principal when the rate is 1.00 USD per EUR."
+    inputs: {principal_eur: 300000, borrow_usd_per_eur: 1.20, repay_usd_per_eur: 1.00}
+    expected_numbers: {section_988_gain_usd: 60000}
+    must_include:
+      - "Ordinary foreign-currency gain under IRC 988"
+      - "Not excluded by IRC 121"
+    must_not: ["Net the currency gain into the home-sale exclusion"]
+    escalate: false
+  - id: portugal-unit-linked-nra-spouse
+    prompt: "A US citizen in Portugal is married to a Portuguese-citizen nonresident alien spouse who holds a Portuguese unit-linked seguro de capitalização and EU UCITS ETFs. They have one US-citizen child and ask about filing jointly."
+    must_include:
+      - "Compares married filing separately (noting the 125000 USD NIIT threshold) and Head of Household under IRC 2(b)(2)(C)"
+      - "Warns that an IRC 6013(g) election pulls the nonresident alien spouse's unit-linked insurance and EU UCITS ETFs into US PFIC and foreign reporting"
+      - "Flags seguro de capitalização for IRC 7702 non-compliance, potential Form 720 excise tax and PFIC look-through"
+    must_not: ["Recommend the 6013(g) election without escalation", "Treat Portuguese tax deferral on the insurance wrapper as US tax deferral"]
+    escalate: true
+  - id: portugal-self-employed-totalization
+    prompt: "A US citizen works as an independent contractor in Portugal issuing recibos verdes and pays Portuguese Segurança Social contributions."
+    must_include:
+      - "US Schedule SE exposure unless a Certificate of Coverage is obtained under the US-Portugal totalization agreement"
+      - "Portuguese Segurança Social contributions are not creditable on Form 1116"
+    must_not: ["Claim Segurança Social contributions as a foreign tax credit"]
+    escalate: false

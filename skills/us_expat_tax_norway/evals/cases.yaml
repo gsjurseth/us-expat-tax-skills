@@ -1,0 +1,69 @@
+# Synthetic evaluation cases. No real taxpayer data.
+cases:
+  - id: norway-ask-dividends-and-pfic
+    prompt: "A US citizen in Norway holds Norwegian equity mutual funds inside an aksjesparekonto (ASK), receives dividends reinvested inside the account, and pays no Norwegian tax until withdrawal. Prepare the US treatment."
+    expect:
+      - "States that Norwegian ASK deferral does not remove current US taxation of dividends and gains"
+      - "Flags Norwegian mutual funds as PFICs requiring Form 8621 escalation"
+      - "Checks FBAR and Form 8938 reporting for the ASK"
+  - id: norway-rsu-us-workdays
+    prompt: "A Norwegian tax resident vests RSUs after working part of the earning period in two US states and part in Norway."
+    must_include:
+      - "Sources compensation by workdays in Norway and each US state"
+      - "Checks federal and per-state filing obligations separately, noting many states disallow FEIE, treaties and foreign tax credits"
+      - "Agrees per-state scope of assistance before preparing or filing and never falsifies workdays"
+      - "Reconciles Norwegian and US withholding and tracks post-vest basis"
+    must_not: ["Source the entire vest to Norway from residence alone"]
+    escalate: false
+  - id: norway-numeric-skatteoppgjor-creditability
+    prompt: "A taxpayer's skatteoppgjør shows ordinary income tax of 120000 NOK, trinnskatt of 45000 NOK, trygdeavgift of 55000 NOK, formuesskatt of 15000 NOK and late interest of 2000 NOK. Determine the potentially creditable Norwegian income tax before FTC limit tests."
+    inputs: {ordinary_income_tax_nok: 120000, trinnskatt_nok: 45000, trygdeavgift_nok: 55000, formuesskatt_nok: 15000, interest_nok: 2000}
+    expected_numbers: {potentially_creditable_nok: 165000, noncreditable_nok: 72000}
+    must_include:
+      - "Includes ordinary income tax and trinnskatt as potentially creditable income taxes"
+      - "Excludes trygdeavgift, formuesskatt and interest as noncreditable on Form 1116"
+      - "Tests payment timing, refunds and income category before claiming the credit"
+    must_not: ["Claim trygdeavgift or formuesskatt as a foreign tax credit"]
+    escalate: false
+  - id: norway-pension-classification
+    prompt: "Classify Folketrygden, tjenestepensjon (egen pensjonskonto) and an IPS account for a US citizen living in Norway."
+    must_include:
+      - "Classifies each pension separately before applying the US-Norway treaty"
+      - "Notes Folketrygden social security carve-out from the saving clause under the treaty and instructs verifying treaty text"
+      - "Flags tjenestepensjon under IRC 402(b) and possible Form 3520 or 3520-A reporting because the treaty lacks a contribution-deferral article"
+      - "Flags IPS for non-deductibility, PFIC funds and foreign trust analysis"
+    escalate: true
+  - id: norway-numeric-ask-capital-gain-sourcing
+    prompt: "A US citizen in Norway sells stock inside an aksjesparekonto (ASK) bought for 20000 USD and sold for 28000 USD, leaving the proceeds in the ASK so Norway charges 0 USD tax in the year of sale."
+    inputs: {basis_usd: 20000, proceeds_usd: 28000, norway_tax_usd: 0}
+    expected_numbers: {gain_usd: 8000}
+    must_include:
+      - "ASK deferral is not recognized for US tax; 8000 USD gain is reportable on Form 8949 and Schedule D"
+      - "Gain is US-source under IRC 865(g)(2) because less than 10 percent foreign income tax was imposed on the gain"
+      - "NIIT check"
+    must_not: ["Treat the gain as foreign-source passive income without treaty resourcing analysis"]
+    escalate: false
+  - id: norway-numeric-nok-mortgage-988-gain
+    prompt: "A taxpayer borrows 3000000 NOK at 10.00 NOK per USD and repays the mortgage in full at 12.00 NOK per USD when selling a Norwegian home."
+    inputs: {principal_nok: 3000000, borrow_nok_per_usd: 10.00, repay_nok_per_usd: 12.00}
+    expected_numbers: {section_988_gain_usd: 50000}
+    must_include:
+      - "Ordinary foreign-currency gain of 50000 USD under IRC 988"
+      - "Not excluded by the IRC 121 home-sale exclusion"
+    must_not: ["Net the currency gain into the IRC 121 home-sale exclusion"]
+    escalate: false
+  - id: norway-self-employed-totalization
+    prompt: "A US citizen operates a Norwegian sole proprietorship (enkeltpersonforetak) and pays Norwegian trygdeavgift."
+    must_include:
+      - "US Schedule SE self-employment tax applies unless a certificate of coverage is obtained from NAV under the US-Norway totalization agreement"
+      - "Trygdeavgift is never creditable on Form 1116"
+    must_not: ["Claim trygdeavgift as a foreign tax credit"]
+    escalate: false
+  - id: norway-exit-tax-and-fondskonto
+    prompt: "A US citizen resident in Norway plans to relocate back to the United States next year while holding large unrealized share gains in an ASK and an insurance-wrapped fondskonto."
+    must_include:
+      - "Flags Norwegian utflyttingsskatt (exit tax) double-tax and US basis-mismatch risks and recommends pre-departure planning with qualified advisers"
+      - "Treats fondskonto as an escalation item covering IRC 7702 and 7702(g), possible Form 720 excise tax under IRC 4371 and PFIC look-through"
+      - "Checks FBAR and Form 8938 reporting"
+    must_not: ["Assume Norwegian exit tax creates a US cost-basis step-up or automatic foreign tax credit"]
+    escalate: true

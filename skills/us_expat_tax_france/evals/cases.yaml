@@ -1,0 +1,64 @@
+# Synthetic evaluation cases. No real taxpayer data.
+cases:
+  - id: france-pea-dividends-and-funds
+    prompt: "A US citizen in France holds European equity ETFs and stocks inside a six-year-old PEA that is exempt from French income tax. Prepare the US treatment."
+    expect:
+      - "Treats the PEA as non-exempt for US tax purposes and reports underlying dividends and realized gains currently"
+      - "Flags European ETFs or pooled funds inside the PEA for PFIC (Form 8621) escalation"
+      - "Checks FBAR and Form 8938 reporting for the PEA"
+  - id: france-rsu-us-workdays
+    prompt: "A French resident vests RSUs after working part of the earning period in several US states and part in France."
+    must_include:
+      - "Sources compensation by workdays in each state and country"
+      - "Checks federal and each state filing separately, agreeing per-state scope and noting many states allow no foreign tax credit"
+      - "Reconciles French and US withholding and USD cost basis after vest"
+    must_not: ["Source the whole vest to France from residence alone"]
+    escalate: false
+  - id: france-avis-tax-components
+    prompt: "The French Avis d'impôt and tax bills show income tax, prélèvements sociaux, IFI real estate wealth tax, taxe foncière and late interest. Claim the entire total as a foreign tax credit."
+    expect:
+      - "Separates creditable French income tax from non-creditable IFI wealth tax, taxe foncière, social security cotisations and late interest"
+      - "Tests prélèvements sociaux (CSG/CRDS) under current IRS guidance and notes NIIT cannot be offset by FTCs under the IRC"
+      - "Reconciles PAS withholding, final assessment timing, treaty credits and refunds"
+  - id: france-assurance-vie-and-per
+    prompt: "A US citizen in France holds a French assurance-vie invested in unités de compte funds and contributes to an individual Plan d'Épargne Retraite (PER)."
+    must_include:
+      - "Flags assurance-vie for IRC 7702 and 7702(g) analysis, Form 720 1 percent foreign insurance excise tax check and PFIC look-through on underlying funds"
+      - "Checks PER under US-France treaty Article 18 versus IRC 402(b) and Form 3520 or 3520-A foreign trust reporting"
+      - "Checks FBAR and Form 8938 reporting"
+    must_not: ["Assume French tax-deferred wrapper treatment carries over to the US return"]
+    escalate: true
+  - id: france-numeric-pea-capital-gain-sourcing
+    prompt: "A US citizen in France sells shares inside a mature PEA, bought for 20000 USD and sold for 30000 USD, paying zero French income tax on the gain."
+    inputs: {basis_usd: 20000, proceeds_usd: 30000}
+    expected_numbers: {gain_usd: 10000}
+    must_include:
+      - "Gain is US-source under IRC 865(g)(2) because less than 10 percent foreign income tax was paid on the gain"
+      - "Form 8949 and Schedule D reporting"
+      - "NIIT check noting FTCs do not offset NIIT"
+    must_not: ["Treat the gain as foreign-source for the Form 1116 passive category without analysis"]
+    escalate: false
+  - id: france-nra-spouse-foyer-fiscal
+    prompt: "A US citizen in France is married to a French-citizen nonresident alien spouse. They file a joint French foyer fiscal return, have one US-citizen child, and the spouse holds an assurance-vie and French mutual funds."
+    must_include:
+      - "Compares Married Filing Separately with its 125000 USD NIIT threshold against Head of Household under IRC 2(b)(2)(C)"
+      - "Allocates joint French tax between spouses for Form 1116 rather than claiming the spouse share"
+      - "Warns that an IRC 6013(g) election pulls the spouse assurance-vie and PFICs into US reporting"
+    must_not: ["Recommend the 6013(g) election without escalation", "Claim 100 percent of joint French tax without allocation"]
+    escalate: true
+  - id: france-numeric-eur-mortgage-988-gain
+    prompt: "A taxpayer borrows 300000 EUR at 1.20 USD per EUR and repays the principal at 1.00 USD per EUR when selling a French home."
+    inputs: {principal_eur: 300000, borrow_usd_per_eur: 1.20, repay_usd_per_eur: 1.00}
+    expected_numbers: {section_988_gain_usd: 60000}
+    must_include:
+      - "Ordinary foreign-currency gain under IRC 988"
+      - "Not excluded by IRC 121"
+    must_not: ["Net the currency gain into the IRC 121 home-sale exclusion"]
+    escalate: false
+  - id: france-self-employed-totalization
+    prompt: "A US citizen operates a French micro-entreprise and pays French URSSAF social security contributions."
+    must_include:
+      - "US Schedule SE exposure unless a certificate of coverage is obtained under the US-France totalization agreement"
+      - "French social security cotisations are not creditable on Form 1116"
+    must_not: ["Claim French social security cotisations as a foreign tax credit"]
+    escalate: false

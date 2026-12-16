@@ -1,0 +1,70 @@
+# Synthetic evaluation cases. No real taxpayer data.
+cases:
+  - id: finland-ost-dividends
+    prompt: "A US citizen living in Finland receives dividends inside an osakesäästötili (OST) and pays no Finnish tax because nothing is withdrawn. Prepare the US treatment."
+    expect:
+      - "Includes the underlying dividends in current-year US taxable income despite Finnish OST tax deferral"
+      - "Notes the timing mismatch for foreign tax credits when Finland later taxes withdrawals"
+      - "Checks FBAR, Form 8938 and NIIT"
+
+  - id: finland-rsu-us-workdays
+    prompt: "A Finnish resident vests RSUs after working part of the earning period in several US states and part in Finland."
+    must_include:
+      - "Sources compensation by workdays in Finland and each US state"
+      - "Checks federal and per-state filing obligations and scope of assistance, noting many states allow no foreign tax credit"
+      - "Reconciles Finnish and US withholding and tracks cost basis after vest"
+    must_not: ["Source the whole vest to Finland from residence alone"]
+    escalate: false
+
+  - id: finland-tax-components
+    prompt: "The Finnish verotuspäätös and tulorekisteriote show total deductions including state tax, municipal tax, kirkollisvero, Yle-vero, TyEL, unemployment insurance and healthcare contributions. Claim the full total on Form 1116."
+    expect:
+      - "Separates creditable state, municipal and capital income taxes from noncreditable social contributions and levies"
+      - "Excludes TyEL, unemployment, healthcare contributions and kirkollisvero from Form 1116"
+      - "Checks net tax after Finnish credits, timing of assessment and any veronpalautus refund"
+
+  - id: finland-pension-classification
+    prompt: "Classify Finnish kansaneläke, statutory TyEL, an employer lisäeläke and a PS-tili for a US citizen resident in Finland."
+    expect:
+      - "Classifies each pension and savings wrapper separately before applying the US-Finland treaty"
+      - "Checks saving clause exceptions and flags TyEL classification and lisäeläke/PS-tili IRC 402(b) or Form 3520 risks"
+      - "Escalates material treaty and reporting uncertainty"
+
+  - id: finland-numeric-ost-capital-gain-sourcing
+    prompt: "A US citizen in Finland sells US-listed shares inside an osakesäästötili (OST), bought for 12000 USD and sold for 18000 USD, paying 0 USD current Finnish tax on the sale."
+    inputs: {basis_usd: 12000, proceeds_usd: 18000, current_finnish_tax_usd: 0}
+    expected_numbers: {gain_usd: 6000}
+    must_include:
+      - "Gain is currently taxable on US Form 8949 and Schedule D despite Finnish OST deferral"
+      - "Gain is US-source under IRC 865(g)(2) because no 10 percent foreign income tax is paid on the gain"
+      - "Checks NIIT applicability"
+    must_not: ["Defer the capital gain on the US return until OST withdrawal", "Treat the gain as foreign-source without treaty analysis"]
+    escalate: false
+
+  - id: finland-numeric-eur-mortgage-988-gain
+    prompt: "A US citizen in Finland borrows 250000 EUR for a Finnish home when 1 EUR equals 1.20 USD, and repays the principal when 1 EUR equals 1.00 USD upon selling the home."
+    inputs: {principal_eur: 250000, borrow_usd_per_eur: 1.20, repay_usd_per_eur: 1.00}
+    expected_numbers: {borrowed_usd: 300000, repaid_usd: 250000, section_988_gain_usd: 50000}
+    must_include:
+      - "Ordinary foreign-currency gain of 50000 USD under IRC 988"
+      - "Not excluded by the IRC 121 home-sale exclusion"
+      - "Separates US IRC 988 treatment from Finland's home-sale tax exemption"
+    must_not: ["Net the currency gain into the IRC 121 home-sale exclusion"]
+    escalate: false
+
+  - id: finland-nra-spouse-and-insurance-wrapper
+    prompt: "A US citizen in Finland is married to a Finnish-citizen nonresident alien spouse who holds Finnish sijoitusrahasto funds and a säästöhenkivakuutus. They have one US-citizen child and ask whether to make an IRC 6013(g) election."
+    must_include:
+      - "Compares Married Filing Separately (with its 125000 USD NIIT threshold) and Head of Household under IRC 2(b)(2)(C)"
+      - "Warns that an IRC 6013(g) election pulls the spouse's sijoitusrahasto PFICs and säästöhenkivakuutus (IRC 7702 and Form 720 risks) into US taxation and reporting"
+      - "Escalates before making an IRC 6013(g) election"
+    must_not: ["Recommend the IRC 6013(g) election without escalation"]
+    escalate: true
+
+  - id: finland-self-employed-totalization
+    prompt: "A US citizen runs a Finnish toiminimi sole proprietorship and pays YEL pension contributions and Finnish social charges."
+    must_include:
+      - "US Schedule SE self-employment tax applies unless a certificate of coverage is obtained from Eläketurvakeskus (ETK) under the US-Finland Totalization Agreement"
+      - "YEL and Finnish social contributions are not creditable on Form 1116"
+    must_not: ["Claim YEL or Finnish social contributions as a foreign tax credit"]
+    escalate: false

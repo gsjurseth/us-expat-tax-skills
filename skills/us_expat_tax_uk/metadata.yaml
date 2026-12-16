@@ -1,0 +1,18 @@
+name: us_expat_tax_uk
+version: 0.1.0
+status: draft_community_review_welcome
+verified_by: pending
+drafted: 2026-12-16
+tax_years:
+  - 2025
+jurisdiction: United Kingdom residence with US federal filing
+depends_on:
+  - us_expat_tax
+primary_sources:
+  - United Kingdom tax authority guidance (verify current-year rules)
+  - IRS United Kingdom tax treaty documents
+out_of_scope:
+  - United Kingdom company, VAT and payroll filing
+  - Determining PFIC status of United Kingdom funds without professional review
+  - Treaty disclosure positions without professional review
+  - Logging in or signing for the taxpayer with local credentials

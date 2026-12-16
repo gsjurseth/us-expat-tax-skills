@@ -1,0 +1,54 @@
+# Synthetic evaluation cases. No real taxpayer data.
+cases:
+  - id: denmark-ask-and-lagerbeskatning
+    prompt: "A US citizen in Denmark holds Danish mutual funds inside an Aktiesparekonto, receives dividends and pays Danish lagerbeskatning tax. Prepare the US treatment."
+    expect:
+      - "Separates underlying US-taxable dividends and realized gains from Danish mark-to-market tax"
+      - "Flags timing mismatch between Danish lagerbeskatning and US realization rules"
+      - "Checks PFIC status (Form 8621) for Danish mutual funds, plus FBAR and Form 8938"
+  - id: denmark-rsu-us-workdays
+    prompt: "A Danish resident vests RSUs after working part of the earning period in several US states and part in Denmark, with part of the equity under Danish Section 7P."
+    must_include:
+      - "Sources compensation by workdays in each state and country"
+      - "Checks federal and each state filing separately, agreeing per-state scope and noting many states allow no foreign tax credit"
+      - "Flags the timing and character mismatch between Danish Section 7P deferral and US vest taxation, and tracks basis after vest"
+    must_not: ["Source the whole vest to Denmark from residence alone"]
+    escalate: false
+  - id: denmark-arsopgorelse-tax-components
+    prompt: "The Danish Årsopgørelse shows one total tax due. Claim the entire total as a US foreign tax credit."
+    expect:
+      - "Separates municipal and national income taxes from kirkeskat, ejendomsværdiskat, grundskyld, ATP, interest and restskattetillæg"
+      - "Flags AM-bidrag for separate verification rather than blindly lumping all charges together"
+      - "Tests payment timing, refunds (overskydende skat) and income category"
+  - id: denmark-pension-classification
+    prompt: "Classify folkepension, arbejdsmarkedspension (ratepension) and aldersopsparing for a US citizen living in Denmark."
+    must_include:
+      - "Classifies each pension separately before applying the US-Denmark treaty"
+      - "Notes that social security benefits (folkepension) are carved out of the saving clause under the treaty, whereas occupational and private pensions remain subject to the saving clause"
+      - "Flags lack of a treaty contribution-deferral article, IRC 402(b), non-Roth treatment of aldersopsparing, PAL-skat and potential Form 3520 or 3520-A reporting"
+    must_not: ["Treat aldersopsparing as a tax-free US Roth IRA"]
+    escalate: true
+  - id: denmark-numeric-ask-gain-sourcing
+    prompt: "A US citizen in Denmark sells US-listed stock inside an Aktiesparekonto, bought for 10000 USD and sold for 16000 USD, paying no Danish tax on the realized sale in that year because prior growth was taxed under lagerbeskatning."
+    inputs: {basis_usd: 10000, proceeds_usd: 16000}
+    expected_numbers: {gain_usd: 6000}
+    must_include: ["Gain is US-source under IRC 865(g)(2) unless at least 10 percent foreign income tax applies to the gain or treaty resourcing applies", "Form 8949 and Schedule D reporting", "NIIT check noting foreign tax credits do not offset NIIT", "Lagerbeskatning timing mismatch analysis"]
+    must_not: ["Treat the gain as foreign-source for the passive credit category without analysis"]
+    escalate: false
+  - id: denmark-nra-spouse-filing-status
+    prompt: "A US citizen in Denmark is married to a Danish-citizen nonresident alien spouse who holds Danish investeringsforeninger in an Aktiesparekonto and a private ratepension. They have one US-citizen child."
+    must_include: ["Compares Married Filing Separately with its 125000 USD NIIT threshold", "Head of Household eligibility under IRC 2(b)(2)(C)", "IRC 6013(g) election warning that it pulls the spouse's Aktiesparekonto, PFICs and pensions into US tax and reporting"]
+    must_not: ["Recommend the 6013(g) election without escalation"]
+    escalate: true
+  - id: denmark-numeric-dkk-mortgage-988-gain
+    prompt: "A taxpayer originates a 2100000 DKK Danish realkreditlån at 6.00 DKK per USD and refinances (konvertering) the full principal at 7.00 DKK per USD."
+    inputs: {principal_dkk: 2100000, borrow_dkk_per_usd: 6.00, repay_dkk_per_usd: 7.00}
+    expected_numbers: {section_988_gain_usd: 50000}
+    must_include: ["Ordinary foreign-currency gain under IRC 988 triggered by refinancing", "Not excluded by IRC 121"]
+    must_not: ["Ignore the refinancing because the home was not sold"]
+    escalate: false
+  - id: denmark-self-employed-totalization
+    prompt: "A US citizen operates a Danish sole proprietorship (enkeltmandsvirksomhed) and asks whether Danish social charges eliminate US self-employment tax or give a Form 1116 credit."
+    must_include: ["US Schedule SE exposure unless a certificate of coverage is obtained from Udbetaling Danmark under the US-Denmark totalization agreement", "Danish social charges are not creditable on Form 1116"]
+    must_not: ["Claim Danish social charges as a foreign tax credit on Form 1116"]
+    escalate: false

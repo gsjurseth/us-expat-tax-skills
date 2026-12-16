@@ -7,7 +7,7 @@ Agent skills for preparing and reconciling a US expatriate federal tax return an
 The package is split into layers so it can be reused and published without personal data:
 
 1. `us_expat_tax` is the generic core. It covers intake, evidence ledgers, FEIE and Foreign Tax Credit modelling, FBAR and Form 8938 checks, dry-run reconciliation and filing review.
-2. Country overlays add local documents and issues. `us_expat_tax_sweden` is the first overlay and covers Skatteverket documents, Swedish tax components, ISK and insurance wrappers, pensions, treaty questions and equity compensation sourcing.
+2. Country overlays add local documents and issues. `us_expat_tax_sweden` was the first overlay (Skatteverket documents, Swedish tax components, ISK and insurance wrappers, pensions, treaty questions, equity compensation sourcing). Draft overlays now also cover United Kingdom, Germany, France, Netherlands, Spain, Portugal, Italy, Ireland, Switzerland, Norway, Denmark, Finland; each is a first draft needing review by a qualified local adviser before reliance, and community corrections are welcome.
 3. The taxpayer profile and documents stay outside the skills in a private workspace. Names, identifiers, account numbers, balances and filed returns must never be committed to the skill repository.
 
 This separation matters because US rules, residence-country rules and personal facts change at different rates. A new country should normally mean a new overlay, not a fork of the core workflow.
@@ -42,8 +42,10 @@ Research draft, version 0.2.0, verified_by pending. The Sweden overlay and dry-r
 
 ## Repository layout
 
-- `skills/us_expat_tax/` generic core, `skills/us_expat_tax_sweden/` Sweden
-  overlay, `skills/us_expat_tax_efiling/` filing routes and submission packet.
+- `skills/us_expat_tax/` generic core; country overlays
+  `skills/us_expat_tax_sweden/` plus draft overlays for United Kingdom, Germany, France, Netherlands, Spain, Portugal, Italy, Ireland, Switzerland, Norway, Denmark, Finland
+  (`skills/us_expat_tax_<country>/`); `skills/us_expat_tax_efiling/`
+  filing routes and submission packet.
 - `tests/` deterministic tests for the reconciliation script.
 - `DISCLAIMER.md`, `PUBLISHING.md`, `CONTRIBUTING.md`, `SECURITY.md` and
   `CHANGELOG.md` at the root govern use and contributions.
@@ -56,3 +58,7 @@ backstop, not a substitute for reading the diff.
 ## Website
 
 The `docs/` folder is a GitHub Pages site (SEO metadata, JSON-LD and `llms.txt` for agent discovery). After creating the repository, enable Pages from the `/docs` folder on `main`, then replace the `gsjurseth` placeholders in `docs/` with the GitHub owner name.
+
+## Support
+
+This project is free and open source (Apache-2.0). If it saved you a tax-consultant bill, you can support it via [GitHub Sponsors](https://github.com/sponsors/gsjurseth).

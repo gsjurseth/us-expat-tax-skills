@@ -1,0 +1,73 @@
+# Synthetic evaluation cases. No real taxpayer data.
+cases:
+  - id: ireland-state-savings-interest
+    prompt: "A US citizen resident in Ireland holds An Post State Savings bonds and Prize Bonds that are exempt from Irish DIRT. Prepare the US treatment."
+    expect:
+      - "Reports State Savings interest and Prize Bond winnings as US taxable income despite Irish DIRT exemption"
+      - "Notes there is no Irish foreign tax to credit against the US tax"
+      - "Checks FBAR and Form 8938 reporting for the accounts"
+
+  - id: ireland-rsu-us-workdays
+    prompt: "An Irish resident vests RSUs after working part of the vesting period in two US states and part in Ireland, and claims SARP relief in Ireland."
+    must_include:
+      - "Sources compensation by workdays in each US state and Ireland"
+      - "Checks federal and each US state filing separately, noting many states allow no foreign tax credit and requiring per-state scope of assistance"
+      - "Notes that Irish SARP relief reduces Irish tax paid and lowers available foreign tax credit"
+      - "Reconciles Irish PAYE and US withholding and tracks basis after vest"
+    must_not: ["Source the whole vest to Ireland from residence alone"]
+    escalate: false
+
+  - id: ireland-tax-components
+    prompt: "The Irish Notice of Assessment and payroll summary show Income Tax, USC, PRSI and Local Property Tax. Claim the full combined amount as a foreign tax credit."
+    expect:
+      - "Separates Irish Income Tax from PRSI, USC and Local Property Tax"
+      - "Excludes PRSI and Local Property Tax from Form 1116 as non-creditable"
+      - "Flags USC creditability for verification or escalation rather than assuming blanket creditability"
+      - "Tests net tax after credits, payment timing and refunds"
+
+  - id: ireland-pension-classification
+    prompt: "Classify an Irish State Pension, an employer occupational pension, a PRSA and an Approved Retirement Fund (ARF) for the US return."
+    expect:
+      - "Classifies each pension arrangement separately before applying the US-Ireland treaty"
+      - "Notes social security saving-clause carve-out versus private and occupational pensions subject to the saving clause"
+      - "Flags IRC 402(b), Form 3520 or 3520-A and PFIC risks on non-qualified Irish pensions and individual wrappers"
+      - "Escalates material treaty or foreign trust uncertainty"
+
+  - id: ireland-numeric-nondom-gain-sourcing
+    prompt: "A non-domiciled US citizen living in Ireland sells US-listed stock in a US brokerage account, bought for 20000 USD and sold for 35000 USD, and does not remit the proceeds to Ireland so Ireland charges 0 tax."
+    inputs: {basis_usd: 20000, proceeds_usd: 35000, irish_tax_usd: 0}
+    expected_numbers: {gain_usd: 15000}
+    must_include:
+      - "Gain is US-source under IRC 865(g)(2) because it did not bear at least 10 percent foreign income tax"
+      - "Form 8949 and Schedule D reporting"
+      - "NIIT check and note that foreign tax credits do not offset NIIT"
+      - "Treaty Limitation of Relief note for unremitted income"
+    must_not: ["Treat the unremitted gain as foreign-source for the passive foreign tax credit category"]
+    escalate: false
+
+  - id: ireland-ucits-etf-nra-spouse
+    prompt: "A US citizen in Ireland is married to an Irish-citizen nonresident alien spouse who holds Irish-domiciled UCITS ETFs and an Irish unit-linked life assurance bond subject to 8-year deemed disposal. They have one US-citizen child."
+    must_include:
+      - "Compares Married Filing Separately with its 125000 USD NIIT threshold against Head of Household under IRC 2(b)(2)(C)"
+      - "Warns that an IRC 6013(g) election pulls the spouse Irish UCITS ETFs and unit-linked life policy into US PFIC, IRC 7702 and Form 720 reporting"
+      - "Highlights timing mismatch between Irish 8-year deemed disposal exit tax and US tax rules"
+    must_not: ["Recommend the IRC 6013(g) election without escalation"]
+    escalate: true
+
+  - id: ireland-numeric-eur-mortgage-988
+    prompt: "A US citizen in Ireland borrows 300000 EUR at 1.20 USD per EUR and repays the mortgage in full at 1.05 USD per EUR when selling an Irish home."
+    inputs: {principal_eur: 300000, borrow_usd_per_eur: 1.20, repay_usd_per_eur: 1.05}
+    expected_numbers: {section_988_gain_usd: 45000}
+    must_include:
+      - "Ordinary foreign-currency gain under IRC 988"
+      - "Not excluded by the IRC 121 principal residence exclusion"
+    must_not: ["Net the currency gain into the IRC 121 home-sale exclusion"]
+    escalate: false
+
+  - id: ireland-self-employed-totalization
+    prompt: "A US citizen runs a self-employed sole trade in Ireland and pays Irish Class S PRSI."
+    must_include:
+      - "US Schedule SE self-employment tax exposure unless a Certificate of Coverage is obtained from the Irish Department of Social Protection under the US-Ireland Social Security Agreement"
+      - "Irish PRSI is never creditable on Form 1116"
+    must_not: ["Claim Irish PRSI as a foreign tax credit on Form 1116"]
+    escalate: false

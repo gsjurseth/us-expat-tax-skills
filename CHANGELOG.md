@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Draft country overlays (version 0.1.0, community review welcome) for United Kingdom, Germany, France, Netherlands, Spain, Portugal, Italy, Ireland, Switzerland, Norway, Denmark, Finland, each with local documents, treaty/totalization notes, wrapper traps, a document checklist and synthetic evals. First drafts: verify current-year rules and have a qualified local adviser review before reliance.
+
 - Initial research draft (version 0.2.0): generic US expat core skill,
   Sweden overlay and e-filing skill, with synthetic evals and a
   reconciliation script.

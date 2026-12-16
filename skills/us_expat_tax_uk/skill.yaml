@@ -1,0 +1,5 @@
+name: "us_expat_tax_uk"
+title: "US Expat Tax - United Kingdom Overlay"
+description: "Apply United Kingdom specific documents, treaty questions and account types to a US expatriate return and FBAR for taxpayer review, not tax advice or a filed return. First draft, community review welcome."
+category: "Finance"
+include_in_prompt: false

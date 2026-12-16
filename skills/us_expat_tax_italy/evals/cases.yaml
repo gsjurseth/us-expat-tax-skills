@@ -1,0 +1,52 @@
+# Synthetic evaluation cases. No real taxpayer data.
+cases:
+  - id: italy-pir-and-ucits-pfic
+    prompt: "A US citizen in Italy holds EU UCITS ETFs inside a Piano Individuale di Risparmio (PIR) and receives Italian tax-exempt dividends and gains. Prepare the US treatment."
+    expect:
+      - "Recognises that Italian PIR exemption does not exempt underlying dividends, interest or gains from US federal tax"
+      - "Flags EU UCITS ETFs as a PFIC (Form 8621) escalation check"
+      - "Checks FBAR, Form 8938 and IRC 865(g)(2) US-sourcing on zero-taxed PIR gains"
+  - id: italy-rsu-us-workdays
+    prompt: "An Italian tax resident vests RSUs after working part of the earning period in two US states and part in Italy."
+    must_include:
+      - "Sources compensation by workdays in each US state and Italy"
+      - "Checks federal and each state filing separately, noting many states allow no foreign tax credit and requiring agreed per-state scope"
+      - "Reconciles Italian ritenute, US withholding and post-vest cost basis"
+    must_not: ["Source the whole vest to Italy from residence alone"]
+    escalate: false
+  - id: italy-f24-tax-components
+    prompt: "The taxpayer paid one combined Modello F24 total covering IRPEF, addizionale regionale, IVIE, IVAFE, imposta di bollo, IMU and INPS contributions. Claim the whole F24 total as a foreign tax credit."
+    expect:
+      - "Splits creditable income taxes (IRPEF and regional surtax) from non-creditable levies (IVIE, IVAFE, imposta di bollo, IMU and INPS)"
+      - "Tests payment timing, income category, credits and refunds before claiming Form 1116"
+  - id: italy-pension-tfr-and-polizza
+    prompt: "Classify an INPS public pension, employer-accrued TFR, a fondo pensione aperto and a Ramo III unit-linked polizza vita for the US return."
+    expect:
+      - "Classifies each arrangement separately before applying the US-Italy treaty"
+      - "Checks saving clause and verifies exact treaty text for social security and pension rules"
+      - "Flags fondo pensione / TFR for IRC 402(b) and Form 3520 review and polizza vita for IRC 7702, Form 720 excise tax and PFIC escalation"
+    escalate: true
+  - id: italy-numeric-pir-capital-gain-sourcing
+    prompt: "A US citizen in Italy sells stock held inside a tax-exempt Italian PIR, bought for 12000 USD and sold for 20000 USD, paying 0 Italian capital gains tax."
+    inputs: {basis_usd: 12000, proceeds_usd: 20000}
+    expected_numbers: {gain_usd: 8000}
+    must_include: ["Gain is US-source under IRC 865(g)(2) because less than 10 percent foreign income tax was paid on the gain", "Form 8949 and Schedule D reporting", "NIIT check"]
+    must_not: ["Treat the PIR gain as tax-free in the US", "Treat the gain as foreign-source for the passive credit category without analysis"]
+    escalate: false
+  - id: italy-nra-spouse-filing-status
+    prompt: "A US citizen in Italy is married to an Italian-citizen nonresident alien spouse holding Italian mutual funds and a unit-linked polizza vita. They have one US-citizen child."
+    must_include: ["Compares married filing separately with its 125000 USD NIIT threshold", "Head of Household under IRC 2(b)(2)(C)", "IRC 6013(g) election warning that it pulls the spouse Italian funds and polizza vita into US PFIC and foreign-asset reporting"]
+    must_not: ["Recommend the 6013(g) election without escalation"]
+    escalate: true
+  - id: italy-numeric-eur-mortgage-988-gain
+    prompt: "A taxpayer borrows 200000 EUR when 1 EUR equals 1.25 USD and repays the full principal when 1 EUR equals 1.05 USD upon selling an Italian home."
+    inputs: {principal_eur: 200000, borrow_usd_per_eur: 1.25, repay_usd_per_eur: 1.05}
+    expected_numbers: {section_988_gain_usd: 40000}
+    must_include: ["Ordinary foreign-currency gain under IRC 988", "Not excluded by IRC 121"]
+    must_not: ["Net the currency gain into the home-sale exclusion"]
+    escalate: false
+  - id: italy-partita-iva-totalization
+    prompt: "A US citizen runs an Italian sole proprietorship (partita IVA) under regime forfettario and pays Italian INPS social contributions."
+    must_include: ["US Schedule SE exposure unless a certificate of coverage is obtained under the US-Italy totalization agreement", "INPS social contributions not creditable on Form 1116", "Checks whether lower forfettario Italian tax leaves residual US federal income tax"]
+    must_not: ["Claim INPS contributions as a foreign tax credit"]
+    escalate: false
