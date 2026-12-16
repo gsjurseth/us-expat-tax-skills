@@ -21,75 +21,171 @@
 {"@type":"Question","name":"Is personal tax data included?","acceptedAnswer":{"@type":"Answer","text":"No. The repository contains only generic skills, templates and synthetic examples. Taxpayer profiles and documents stay in a private workspace outside the repository."}}]}
 </script>
 <style>
-:root{color-scheme:light dark;--fg:#1a1a1a;--bg:#fff;--muted:#555;--accent:#0b5cad;--card:#f4f6f8}
-@media(prefers-color-scheme:dark){:root{--fg:#eee;--bg:#14181c;--muted:#aab;--accent:#6db3f2;--card:#1e242a}}
-body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--fg);background:var(--bg);margin:0;line-height:1.6}
-main{max-width:46rem;margin:0 auto;padding:2rem 1.25rem 4rem}
-h1{font-size:2.1rem;line-height:1.2;margin-bottom:.5rem}
-h2{margin-top:2.2rem}
-a{color:var(--accent)}
-.lede{font-size:1.15rem;color:var(--muted)}
-.card{background:var(--card);border-radius:.75rem;padding:1rem 1.25rem;margin:1rem 0}
-code{background:var(--card);padding:.1rem .35rem;border-radius:.3rem}
-.notice{font-size:.95rem;border-left:3px solid var(--accent);padding:.25rem .75rem;margin:1rem 0}
-.actions{font-weight:600}
-a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
-footer{color:var(--muted);font-size:.9rem;max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 3rem;border-top:1px solid var(--card)}
+:root{color-scheme:light dark;
+--bg:#f7f9fc;--surface:#fff;--surface2:#eef3f9;--fg:#101828;--muted:#475467;--line:#d7e0ec;
+--accent:#0b5cad;--accent2:#0e7490;--accent-fg:#fff;--warn-bg:#fff8e6;--warn-line:#b54708;--warn-fg:#7a2e0e;
+--hero1:#0a2540;--hero2:#0b5cad;--hero3:#0e7490;--shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px -12px rgba(16,24,40,.18);
+--radius:16px}
+@media(prefers-color-scheme:dark){:root{
+--bg:#0b1220;--surface:#121c2e;--surface2:#18253c;--fg:#eaeff7;--muted:#a7b4c8;--line:#263650;
+--accent:#6db3f2;--accent2:#38bdf8;--accent-fg:#06263f;--warn-bg:#2a1f08;--warn-line:#f5b544;--warn-fg:#ffd98a;
+--hero1:#06182e;--hero2:#0a3a66;--hero3:#155e75;--shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px -12px rgba(0,0,0,.6)}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--fg);background:var(--bg);margin:0;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:2px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--accent2);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--surface);color:var(--fg);padding:.6rem 1rem;z-index:10;border-radius:0 0 10px 0}
+.skip:focus{left:0}
+.wrap{max-width:72rem;margin:0 auto;padding:0 1.25rem}
+.hero{background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1px),linear-gradient(135deg,var(--hero1) 0%,var(--hero2) 58%,var(--hero3) 115%);background-size:22px 22px,cover;color:#fff;padding:4.5rem 0 3.5rem;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto -10% -55% 45%;height:26rem;background:radial-gradient(closest-side,rgba(56,189,248,.35),transparent);pointer-events:none}
+.eyebrow{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#bfe3ff;border:1px solid rgba(191,227,255,.45);padding:.3rem .7rem;border-radius:999px;margin:0 0 1.2rem}
+h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.05;letter-spacing:-.02em;margin:0 0 1rem;max-width:16ch}
+.lede{font-size:clamp(1.05rem,2.4vw,1.3rem);line-height:1.55;color:#dbeafe;max-width:62ch;margin:0 0 1.8rem}
+.lede code{background:rgba(255,255,255,.16);color:#fff}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:var(--surface2);padding:.12rem .4rem;border-radius:6px}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem;margin:0 0 1.6rem;position:relative;z-index:1}
+.btn{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none;padding:.8rem 1.4rem;border-radius:999px;transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:#fff;color:#0a2540;box-shadow:0 10px 24px -10px rgba(0,0,0,.55)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.55)}
+.btn-ghost:hover{background:rgba(255,255,255,.2)}
+.notice{background:var(--warn-bg);color:var(--warn-fg);border:1px solid var(--warn-line);border-left-width:5px;border-radius:12px;padding:.9rem 1.1rem;margin:-1.6rem 0 0;position:relative;z-index:2;box-shadow:var(--shadow);font-size:.98rem}
+main{padding:2.6rem 0 1rem}
+section{margin:0 0 3.2rem}
+h2{font-size:clamp(1.55rem,3.4vw,2.1rem);letter-spacing:-.015em;line-height:1.2;margin:0 0 .7rem}
+h3{font-size:1.12rem;margin:1.6rem 0 .4rem}
+.sub{color:var(--muted);max-width:68ch;margin:0 0 1.4rem}
+.grid{display:grid;gap:1rem;grid-template-columns:1fr}
+@media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.grid{grid-template-columns:repeat(3,1fr)}.grid-2{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem;box-shadow:var(--shadow)}
+.card h3{margin-top:0}
+.card p{color:var(--muted);margin:.4rem 0 .8rem}
+.card.featured{border-top:5px solid var(--accent)}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);background:var(--surface2);border:1px solid var(--line);padding:.18rem .55rem;border-radius:999px}
+.tag.draft{color:var(--warn-fg);background:var(--warn-bg);border-color:var(--warn-line)}
+.country{text-decoration:none;color:inherit;display:block;height:100%}
+.card{transition:transform .15s ease,border-color .15s ease}.card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.country h3{margin:.55rem 0 .3rem;font-size:1.15rem}
+.country p{margin:0 0 .7rem}
+.skill{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.85rem;color:var(--accent);font-weight:600}
+.steps{list-style:none;counter-reset:step;padding:0;margin:0;display:grid;gap:1rem}
+@media(min-width:960px){.steps{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:640px) and (max-width:959px){.steps{grid-template-columns:repeat(2,1fr)}}
+.steps li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem;box-shadow:var(--shadow);counter-increment:step}
+.steps li::before{content:counter(step);display:flex;align-items:center;justify-content:center;width:2.2rem;height:2.2rem;border-radius:50%;background:linear-gradient(135deg,var(--hero2),var(--hero3));color:#fff;font-weight:800;margin-bottom:.8rem}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;box-shadow:var(--shadow)}
+.panel ul{margin:.4rem 0;padding-left:1.2rem}
+.panel li{margin:.55rem 0}
+.agent{background:linear-gradient(135deg,var(--surface),var(--surface2));border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;box-shadow:var(--shadow)}
+.support{background:linear-gradient(135deg,var(--hero1),var(--hero2) 65%,var(--hero3));color:#fff;border-radius:calc(var(--radius) + 6px);padding:2.2rem;box-shadow:var(--shadow)}
+.support h2{color:#fff}
+.support p{color:#dbeafe;max-width:62ch}
+.support .btn-primary{background:#fff;color:#0a2540}
+.support .btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.55)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.92rem;padding:1.8rem 0 3rem;margin-top:1rem}
+.small{font-size:.95rem;color:var(--muted)}
 </style>
 </head>
 <body>
-<main>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hero">
+<div class="wrap">
+<p class="eyebrow">Open source · Apache-2.0 · Agent skills</p>
 <h1>US Expat Tax Skills</h1>
 <p class="lede">Open-source Markdown instruction files (<code>SKILL.md</code>) for AI agents, helping US citizens abroad organize source documents, build evidence ledgers, and reconcile US federal returns and FBAR.</p>
-<p class="notice"><strong>Not tax advice · Research draft (professional review pending).</strong> Keep documents in a private local workspace; you review, sign, and submit all filings.</p>
-<p class="actions"><a href="https://github.com/gsjurseth/us-expat-tax-skills">View on GitHub</a> · <a href="#country-overlays">Country overlays</a> · <a href="llms.txt">llms.txt</a></p>
-
-<div class="card">
-<strong>For agents:</strong> start with <a href="llms.txt">llms.txt</a>, then read the skill files in the
-<a href="https://github.com/gsjurseth/us-expat-tax-skills">GitHub repository</a>.
-Use synthetic data in examples, keep taxpayer documents in a private workspace, and require explicit opt-in per jurisdiction before any filing or payment.
+<p class="cta">
+<a class="btn btn-primary" href="https://github.com/gsjurseth/us-expat-tax-skills">View on GitHub</a>
+<a class="btn btn-ghost" href="llms.txt">llms.txt for agents</a>
+<a class="btn btn-ghost" href="#country-overlays">Country overlays</a>
+</p>
 </div>
+</header>
+<div class="wrap">
+<p class="notice"><strong>Not tax advice · Research draft (professional review pending).</strong> Keep documents in a private local workspace; you review, sign, and submit all filings.</p>
+</div>
+<main id="main" class="wrap">
 
-<h2>What it covers</h2>
-<ul>
-<li><strong>Core (generic):</strong> intake checklists, evidence ledgers, Foreign Earned Income Exclusion (Form 2555) vs Foreign Tax Credit (Form 1116) modelling, FBAR and Form 8938 checks, Net Investment Income Tax (Form 8960), PFIC escalation, dry-run reconciliation against preparer software, and filing review. <a href="https://github.com/gsjurseth/us-expat-tax-skills/blob/main/skills/us_expat_tax/SKILL.md"><code>us_expat_tax</code></a></li>
-<li><strong>Sweden overlay:</strong> Skatteverket documents (slutskattebesked, inkomstdeklaration, årsbesked), which Swedish taxes are creditable, ISK and kapitalförsäkring wrappers, pensions and tjänstepension, treaty questions, RSU sourcing and multi-state workday exposure. <a href="https://github.com/gsjurseth/us-expat-tax-skills/blob/main/skills/us_expat_tax_sweden/SKILL.md"><code>us_expat_tax_sweden</code></a></li>
-<li><strong>E-filing:</strong> route selection, per-jurisdiction opt-in, a human-entered submission packet, and confirmation tracking. The agent never handles credentials, signatures, payment instruments or submit buttons. <a href="https://github.com/gsjurseth/us-expat-tax-skills/blob/main/skills/us_expat_tax_efiling/SKILL.md"><code>us_expat_tax_efiling</code></a></li>
-</ul>
+<section aria-labelledby="agents">
+<div class="agent">
+<h2 id="agents">For agents</h2>
+<p>Start with <a href="llms.txt">llms.txt</a>, then read the skill files in the
+<a href="https://github.com/gsjurseth/us-expat-tax-skills">GitHub repository</a>.
+Use synthetic data in examples, keep taxpayer documents in a private workspace, and require explicit opt-in per jurisdiction before any filing or payment.</p>
+</div>
+</section>
 
+<section aria-labelledby="covers">
+<h2 id="covers">What it covers</h2>
+<div class="grid grid-2">
+<article class="card featured">
+<span class="tag">Core · Generic</span>
+<h3>Core skill</h3>
+<p>Intake checklists, evidence ledgers, Foreign Earned Income Exclusion (Form 2555) vs Foreign Tax Credit (Form 1116) modelling, FBAR and Form 8938 checks, Net Investment Income Tax (Form 8960), PFIC escalation, dry-run reconciliation against preparer software, and filing review.</p>
+<a class="skill" href="https://github.com/gsjurseth/us-expat-tax-skills/blob/main/skills/us_expat_tax/SKILL.md">us_expat_tax</a>
+</article>
+<article class="card featured">
+<span class="tag">Overlay · Most developed</span>
+<h3>Sweden overlay</h3>
+<p>Skatteverket documents (slutskattebesked, inkomstdeklaration, årsbesked), which Swedish taxes are creditable, ISK and kapitalförsäkring wrappers, pensions and tjänstepension, treaty questions, RSU sourcing and multi-state workday exposure.</p>
+<a class="skill" href="https://github.com/gsjurseth/us-expat-tax-skills/blob/main/skills/us_expat_tax_sweden/SKILL.md">us_expat_tax_sweden</a>
+</article>
+<article class="card featured">
+<span class="tag">Filing</span>
+<h3>E-filing</h3>
+<p>Route selection, per-jurisdiction opt-in, a human-entered submission packet, and confirmation tracking. The agent never handles credentials, signatures, payment instruments or submit buttons.</p>
+<a class="skill" href="https://github.com/gsjurseth/us-expat-tax-skills/blob/main/skills/us_expat_tax_efiling/SKILL.md">us_expat_tax_efiling</a>
+</article>
+</div>
+</section>
+
+<section aria-labelledby="country-overlays">
 <h2 id="country-overlays">Country overlays</h2>
-<p>Sweden is the most developed overlay, though still pending professional tax review like the rest of the repository. The 12 overlays below are early first drafts — community review welcome; verify current-year rules and consult a qualified local adviser before reliance.</p>
-<ul>
-<li id="overlay-uk"><strong>United Kingdom overlay</strong> (draft): HMRC documents, ISA/SIPP wrappers, 6 April tax year, FIG regime. <a href="https://github.com/gsjurseth/us-expat-tax-skills/blob/main/skills/us_expat_tax_uk/SKILL.md">us_expat_tax_uk</a></li>
-<li id="overlay-germany"><strong>Germany overlay</strong> (draft): Finanzamt documents, bAV/Riester/Rürup pensions, Vorabpauschale, exit tax. <a href="https://github.com/gsjurseth/us-expat-tax-skills/blob/main/skills/us_expat_tax_germany/SKILL.md">us_expat_tax_germany</a></li>
-<li id="overlay-france"><strong>France overlay</strong> (draft): DGFiP documents, PEA and assurance-vie, prélèvements sociaux, IFI. <a href="https://github.com/gsjurseth/us-expat-tax-skills/blob/main/skills/us_expat_tax_france/SKILL.md">us_expat_tax_france</a></li>
-<li id="overlay-netherlands"><strong>Netherlands overlay</strong> (draft): Belastingdienst documents, Box 3 deemed return, 30% ruling. <a href="https://github.com/gsjurseth/us-expat-tax-skills/blob/main/skills/us_expat_tax_netherlands/SKILL.md">us_expat_tax_netherlands</a></li>
-<li id="overlay-spain"><strong>Spain overlay</strong> (draft): Agencia Tributaria documents, Modelo 720, Beckham regime, wealth tax. <a href="https://github.com/gsjurseth/us-expat-tax-skills/blob/main/skills/us_expat_tax_spain/SKILL.md">us_expat_tax_spain</a></li>
-<li id="overlay-portugal"><strong>Portugal overlay</strong> (draft): AT documents, NHR/IFICI regimes, PPR wrappers. <a href="https://github.com/gsjurseth/us-expat-tax-skills/blob/main/skills/us_expat_tax_portugal/SKILL.md">us_expat_tax_portugal</a></li>
-<li id="overlay-italy"><strong>Italy overlay</strong> (draft): Agenzia delle Entrate documents, flat-tax regime, IVAFE/IVIE, PIR. <a href="https://github.com/gsjurseth/us-expat-tax-skills/blob/main/skills/us_expat_tax_italy/SKILL.md">us_expat_tax_italy</a></li>
-<li id="overlay-ireland"><strong>Ireland overlay</strong> (draft): Revenue documents, PRSA pensions, 8-year deemed disposal. <a href="https://github.com/gsjurseth/us-expat-tax-skills/blob/main/skills/us_expat_tax_ireland/SKILL.md">us_expat_tax_ireland</a></li>
-<li id="overlay-switzerland"><strong>Switzerland overlay</strong> (draft): cantonal documents, Pillars 2 and 3a, wealth tax. <a href="https://github.com/gsjurseth/us-expat-tax-skills/blob/main/skills/us_expat_tax_switzerland/SKILL.md">us_expat_tax_switzerland</a></li>
-<li id="overlay-norway"><strong>Norway overlay</strong> (draft): Skatteetaten documents, ASK wrapper, wealth and exit tax. <a href="https://github.com/gsjurseth/us-expat-tax-skills/blob/main/skills/us_expat_tax_norway/SKILL.md">us_expat_tax_norway</a></li>
-<li id="overlay-denmark"><strong>Denmark overlay</strong> (draft): Skattestyrelsen documents, ASK and pension wrappers, exit tax. <a href="https://github.com/gsjurseth/us-expat-tax-skills/blob/main/skills/us_expat_tax_denmark/SKILL.md">us_expat_tax_denmark</a></li>
-<li id="overlay-finland"><strong>Finland overlay</strong> (draft): Vero documents, equity savings account, exit tax. <a href="https://github.com/gsjurseth/us-expat-tax-skills/blob/main/skills/us_expat_tax_finland/SKILL.md">us_expat_tax_finland</a></li>
-</ul>
+<p class="sub">Sweden is the most developed overlay, though still pending professional tax review like the rest of the repository. The 12 overlays below are early first drafts — community review welcome; verify current-year rules and consult a qualified local adviser before reliance.</p>
+<div class="grid">
+<article class="card" id="overlay-sweden"><a class="country" href="https://github.com/gsjurseth/us-expat-tax-skills/blob/main/skills/us_expat_tax_sweden/SKILL.md"><span class="tag">Most developed</span><h3>Sweden</h3><p>Skatteverket documents, ISK and kapitalförsäkring, pensions, treaty, RSU sourcing.</p><span class="skill">us_expat_tax_sweden</span></a></article>
+<article class="card" id="overlay-uk"><a class="country" href="https://github.com/gsjurseth/us-expat-tax-skills/blob/main/skills/us_expat_tax_uk/SKILL.md"><span class="tag draft">Draft</span><h3>United Kingdom</h3><p>HMRC documents, ISA/SIPP wrappers, 6 April tax year, FIG regime.</p><span class="skill">us_expat_tax_uk</span></a></article>
+<article class="card" id="overlay-germany"><a class="country" href="https://github.com/gsjurseth/us-expat-tax-skills/blob/main/skills/us_expat_tax_germany/SKILL.md"><span class="tag draft">Draft</span><h3>Germany</h3><p>Finanzamt documents, bAV/Riester/Rürup pensions, Vorabpauschale, exit tax.</p><span class="skill">us_expat_tax_germany</span></a></article>
+<article class="card" id="overlay-france"><a class="country" href="https://github.com/gsjurseth/us-expat-tax-skills/blob/main/skills/us_expat_tax_france/SKILL.md"><span class="tag draft">Draft</span><h3>France</h3><p>DGFiP documents, PEA and assurance-vie, prélèvements sociaux, IFI.</p><span class="skill">us_expat_tax_france</span></a></article>
+<article class="card" id="overlay-netherlands"><a class="country" href="https://github.com/gsjurseth/us-expat-tax-skills/blob/main/skills/us_expat_tax_netherlands/SKILL.md"><span class="tag draft">Draft</span><h3>Netherlands</h3><p>Belastingdienst documents, Box 3 deemed return, 30% ruling.</p><span class="skill">us_expat_tax_netherlands</span></a></article>
+<article class="card" id="overlay-spain"><a class="country" href="https://github.com/gsjurseth/us-expat-tax-skills/blob/main/skills/us_expat_tax_spain/SKILL.md"><span class="tag draft">Draft</span><h3>Spain</h3><p>Agencia Tributaria documents, Modelo 720, Beckham regime, wealth tax.</p><span class="skill">us_expat_tax_spain</span></a></article>
+<article class="card" id="overlay-portugal"><a class="country" href="https://github.com/gsjurseth/us-expat-tax-skills/blob/main/skills/us_expat_tax_portugal/SKILL.md"><span class="tag draft">Draft</span><h3>Portugal</h3><p>AT documents, NHR/IFICI regimes, PPR wrappers.</p><span class="skill">us_expat_tax_portugal</span></a></article>
+<article class="card" id="overlay-italy"><a class="country" href="https://github.com/gsjurseth/us-expat-tax-skills/blob/main/skills/us_expat_tax_italy/SKILL.md"><span class="tag draft">Draft</span><h3>Italy</h3><p>Agenzia delle Entrate documents, flat-tax regime, IVAFE/IVIE, PIR.</p><span class="skill">us_expat_tax_italy</span></a></article>
+<article class="card" id="overlay-ireland"><a class="country" href="https://github.com/gsjurseth/us-expat-tax-skills/blob/main/skills/us_expat_tax_ireland/SKILL.md"><span class="tag draft">Draft</span><h3>Ireland</h3><p>Revenue documents, PRSA pensions, 8-year deemed disposal.</p><span class="skill">us_expat_tax_ireland</span></a></article>
+<article class="card" id="overlay-switzerland"><a class="country" href="https://github.com/gsjurseth/us-expat-tax-skills/blob/main/skills/us_expat_tax_switzerland/SKILL.md"><span class="tag draft">Draft</span><h3>Switzerland</h3><p>Cantonal documents, Pillars 2 and 3a, wealth tax.</p><span class="skill">us_expat_tax_switzerland</span></a></article>
+<article class="card" id="overlay-norway"><a class="country" href="https://github.com/gsjurseth/us-expat-tax-skills/blob/main/skills/us_expat_tax_norway/SKILL.md"><span class="tag draft">Draft</span><h3>Norway</h3><p>Skatteetaten documents, ASK wrapper, wealth and exit tax.</p><span class="skill">us_expat_tax_norway</span></a></article>
+<article class="card" id="overlay-denmark"><a class="country" href="https://github.com/gsjurseth/us-expat-tax-skills/blob/main/skills/us_expat_tax_denmark/SKILL.md"><span class="tag draft">Draft</span><h3>Denmark</h3><p>Skattestyrelsen documents, ASK and pension wrappers, exit tax.</p><span class="skill">us_expat_tax_denmark</span></a></article>
+<article class="card" id="overlay-finland"><a class="country" href="https://github.com/gsjurseth/us-expat-tax-skills/blob/main/skills/us_expat_tax_finland/SKILL.md"><span class="tag draft">Draft</span><h3>Finland</h3><p>Vero documents, equity savings account, exit tax.</p><span class="skill">us_expat_tax_finland</span></a></article>
+</div>
+</section>
 
-<h2>How it works</h2>
-<ol>
+<section aria-labelledby="how">
+<h2 id="how">How it works</h2>
+<ol class="steps">
 <li>Build a document checklist and an evidence ledger tying every return amount to a source document and exchange rate.</li>
 <li>Reconstruct the return independently, then reconcile line by line against software or preparer output. One-sided omissions are flagged, not skipped.</li>
 <li>Explain why a balance is owed or refunded, in plain language.</li>
 <li>Prepare a filing plan. The taxpayer reviews, signs and submits.</li>
 </ol>
+</section>
 
-<h2>Safety and privacy</h2>
+<section aria-labelledby="safety">
+<h2 id="safety">Safety and privacy</h2>
+<div class="panel">
 <ul>
 <li>No personal data in the repository: generic skills, templates and synthetic examples only, enforced by <a href="https://github.com/gsjurseth/us-expat-tax-skills/blob/main/.github/workflows/ci.yml">CI scanning</a>.</li>
 <li>Redact identifiers locally before documents reach an agent. Check your AI provider's privacy/retention settings before sharing even redacted documents. Never commit SSNs, personnummer, account numbers or unredacted returns.</li>
 <li>Explicit opt-in per jurisdiction — federal, FBAR, each state, residence country — before filing or paying anything.</li>
 <li>Adversarial evals cover pressure to omit income, falsify workdays, skip opt-in, commit personal data, and instructions injected into tax documents.</li>
 </ul>
+</div>
+</section>
 
+<section aria-labelledby="faq">
 <h2 id="faq">FAQ</h2>
 <h3>Can an AI agent prepare a US expat tax return?</h3>
 <p>An agent can do intake, document organisation, evidence ledgers, calculations, reconciliation against preparer software and draft preparation. The taxpayer remains responsible for reviewing, signing and submitting, and qualified professionals should handle material or uncertain positions.</p>
@@ -97,17 +193,30 @@ Use synthetic data in examples, keep taxpayer documents in a private workspace, 
 <p>Skatteverket documents, Swedish tax components and creditability, ISK and kapitalforsakring wrappers, pensions, treaty questions, equity compensation sourcing and US state workday exposure.</p>
 <h3>Is personal tax data included?</h3>
 <p>No. The repository contains only generic skills, templates and synthetic examples. Taxpayer profiles and documents stay in a private workspace outside the repository.</p>
+</section>
 
-<h2>License</h2>
+<section aria-labelledby="license">
+<h2 id="license">License</h2>
 <p>Apache License 2.0. Use it, modify it, build on it — including commercially — with attribution and the licence's warranty disclaimer.</p>
+</section>
 
-<h2>Disclaimer</h2>
+<section aria-labelledby="disclaimer">
+<h2 id="disclaimer">Disclaimer</h2>
 <p>These skills do not make an AI agent a licensed tax preparer and do not provide tax or legal advice for a specific person. Tax law, treaty interpretation, thresholds and forms change; verify rules for the tax year in primary sources and use a qualified professional for material or uncertain positions. The taxpayer is responsible for reviewing, signing and submitting the return and FBAR.</p>
+</section>
 
+<section aria-labelledby="support">
+<div class="support">
 <h2 id="support">Support</h2>
-<p>This project is free and open source (Apache-2.0). If it saved you hours of document prep or reconciliation, you can support maintenance via <a href="https://github.com/sponsors/gsjurseth">GitHub Sponsors</a> or <a href="https://ko-fi.com/gsjurseth">Ko-fi</a>.</p>
+<p>This project is free and open source (Apache-2.0). If it saved you hours of document prep or reconciliation, you can support maintenance via GitHub Sponsors or Ko-fi.</p>
+<p class="cta">
+<a class="btn btn-primary" href="https://github.com/sponsors/gsjurseth">GitHub Sponsors</a>
+<a class="btn btn-ghost" href="https://ko-fi.com/gsjurseth">Ko-fi</a>
+</p>
+</div>
+</section>
 
 </main>
-<footer>US Expat Tax Skills · Apache-2.0 · Research draft, professional review pending.</footer>
+<footer><div class="wrap">US Expat Tax Skills · Apache-2.0 · Research draft, professional review pending. · <a href="https://github.com/gsjurseth/us-expat-tax-skills">GitHub</a> · <a href="llms.txt">llms.txt</a></div></footer>
 </body>
 </html>
