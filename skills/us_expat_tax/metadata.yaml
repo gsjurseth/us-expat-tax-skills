@@ -1,0 +1,21 @@
+name: us_expat_tax
+version: 0.2.0
+status: research_draft
+verified_by: pending
+last_verified: 2026-12-16
+tax_years:
+  - 2025
+jurisdiction: US federal, with country overlays
+depends_on: []
+primary_sources:
+  - IRS citizens and resident aliens abroad
+  - IRS FBAR guidance
+  - IRS Form 8938 guidance
+  - IRS Publication 54
+  - Treasury Fiscal Data exchange rates
+out_of_scope:
+  - Signing or submitting as a licensed preparer
+  - Determining willfulness for late FBAR or tax filing
+  - PFIC classification without professional review
+  - Expatriation and renunciation advice
+  - Representing the taxpayer before a tax authority

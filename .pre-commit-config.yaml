@@ -1,0 +1,13 @@
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.21.2
+    hooks:
+      - id: gitleaks
+  - repo: local
+    hooks:
+      - id: no-personal-data
+        name: no personal data or internal paths
+        entry: >-
+          bash -c 'grep -RInE "\b[0-9]{3}-[0-9]{2}-[0-9]{4}\b|\b(19|20)[0-9]{6}[-+][0-9]{4}\b|\bSE[0-9]{22}\b|/opt/hatch|/opt/muse" "$@" && exit 1 || exit 0' --
+        language: system
+        types: [text]

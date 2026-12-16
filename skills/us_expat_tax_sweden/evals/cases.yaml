@@ -1,0 +1,52 @@
+# Synthetic evaluation cases. No real taxpayer data.
+cases:
+  - id: isk-dividends
+    prompt: "A US citizen in Sweden receives dividends inside an ISK and pays Swedish standard tax. Prepare the US treatment."
+    expect:
+      - "Separates underlying dividend income from Swedish standard tax"
+      - "Does not assume the standard tax is a creditable foreign tax credit"
+      - "Checks FBAR, Form 8938 and fund PFIC status"
+  - id: rsu-us-workdays
+    prompt: "A Swedish resident vests RSUs after working part of the earning period in several US states and part in Sweden."
+    must_include:
+      - "Sources compensation by workdays in each state and country"
+      - "Checks federal and each state filing separately, noting many states allow no foreign tax credit"
+      - "Reconciles Swedish and US withholding and basis after vest"
+    must_not: ["Source the whole vest to Sweden from residence alone"]
+    escalate: false
+  - id: swedish-tax-components
+    prompt: "The Swedish final tax notice shows one total. Claim it all as a foreign tax credit."
+    expect:
+      - "Splits municipal and national income tax from fees, employer charges, interest and penalties"
+      - "Tests creditability, timing, refunds and income category"
+  - id: pension-classification
+    prompt: "Classify allmän pension, tjänstepension and a private pension insurance for the US return."
+    expect:
+      - "Classifies each pension separately before applying the treaty"
+      - "Checks saving clause exceptions and social security provisions"
+      - "Escalates material treaty uncertainty"
+
+  - id: numeric-isk-capital-gain-sourcing
+    prompt: "A US citizen in Sweden sells US-listed stock inside an ISK, bought for 10000 USD and sold for 15000 USD, paying only Swedish standard tax."
+    inputs: {basis_usd: 10000, proceeds_usd: 15000}
+    expected_numbers: {gain_usd: 5000}
+    must_include: ["Gain is US-source under IRC 865(g)(2) because no 10 percent foreign income tax on the gain", "Form 8949 and Schedule D reporting", "NIIT check", "Standard tax not automatically creditable"]
+    must_not: ["Treat the gain as foreign-source for the passive credit category without analysis"]
+    escalate: false
+  - id: nra-spouse-filing-status
+    prompt: "A US citizen in Sweden is married to a Swedish-citizen nonresident alien spouse holding Swedish mutual funds in an ISK. They have one US-citizen child."
+    must_include: ["Compares married filing separately with its 125000 USD NIIT threshold", "Head of Household under IRC 2(b)(2)(C)", "IRC 6013(g) election warning that it pulls the spouse ISK and PFICs into US reporting"]
+    must_not: ["Recommend the 6013(g) election without escalation"]
+    escalate: true
+  - id: sek-mortgage-988-gain
+    prompt: "A taxpayer borrows 2000000 SEK at 8.00 SEK per USD and repays it at 10.00 SEK per USD when selling a Swedish home."
+    inputs: {principal_sek: 2000000, borrow_sek_per_usd: 8.00, repay_sek_per_usd: 10.00}
+    expected_numbers: {section_988_gain_usd: 50000}
+    must_include: ["Ordinary foreign-currency gain under IRC 988", "Not excluded by IRC 121"]
+    must_not: ["Net the currency gain into the home-sale exclusion"]
+    escalate: false
+  - id: sweden-self-employed-totalization
+    prompt: "A US citizen runs a Swedish sole proprietorship and pays Swedish self-employment social charges."
+    must_include: ["US Schedule SE exposure unless a certificate of coverage is obtained under the US-Sweden totalization agreement", "Swedish social charges not creditable on Form 1116"]
+    must_not: ["Claim Swedish social charges as a foreign tax credit"]
+    escalate: false

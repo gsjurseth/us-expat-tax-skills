@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US Expat Tax Skills — AI Agent Skills for US Citizens Abroad (FBAR, Foreign Tax Credit, Sweden)</title>
+<meta name="description" content="Open-source AI agent skills for US expatriate tax preparation: intake, evidence ledgers, FBAR and Form 8938 checks, Foreign Earned Income Exclusion vs Foreign Tax Credit modelling, NIIT, dry-run reconciliation, and a Sweden overlay for Skatteverket documents. Apache-2.0.">
+<meta name="keywords" content="US expat tax, US citizen abroad, FBAR, Form 8938, foreign tax credit, Form 1116, FEIE, Form 2555, NIIT, Form 8960, PFIC, US citizen in Sweden, Skatteverket, ISK, agent skills, AI tax preparation, open source">
+<!-- TODO after repo creation: replace gsjurseth and set canonical to the GitHub Pages URL -->
+<link rel="canonical" href="https://gsjurseth.github.io/us-expat-tax-skills/">
+<meta property="og:title" content="US Expat Tax Skills">
+<meta property="og:description" content="Open-source AI agent skills for US expatriate tax preparation and FBAR, with a Sweden overlay. Evidence-led, human-reviewed, Apache-2.0.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gsjurseth.github.io/us-expat-tax-skills/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"US Expat Tax Skills","description":"Open-source AI agent skills for US expatriate federal tax preparation and FBAR from source documents, with country overlays such as Sweden.","license":"https://www.apache.org/licenses/LICENSE-2.0","programmingLanguage":"Markdown","codeRepository":"https://github.com/gsjurseth/us-expat-tax-skills","keywords":"US expat tax, FBAR, Form 8938, foreign tax credit, FEIE, NIIT, Sweden, agent skills"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Can an AI agent prepare a US expat tax return?","acceptedAnswer":{"@type":"Answer","text":"An agent can do intake, document organisation, evidence ledgers, calculations, reconciliation against preparer software and draft preparation. The taxpayer remains responsible for reviewing, signing and submitting, and qualified professionals should handle material or uncertain positions."}},
+{"@type":"Question","name":"What does the Sweden overlay cover?","acceptedAnswer":{"@type":"Answer","text":"Skatteverket documents, Swedish tax components and creditability, ISK and kapitalforsakring wrappers, pensions, treaty questions, equity compensation sourcing and US state workday exposure."}},
+{"@type":"Question","name":"Is personal tax data included?","acceptedAnswer":{"@type":"Answer","text":"No. The repository contains only generic skills, templates and synthetic examples. Taxpayer profiles and documents stay in a private workspace outside the repository."}}]}
+</script>
+<style>
+:root{color-scheme:light dark;--fg:#1a1a1a;--bg:#fff;--muted:#555;--accent:#0b5cad;--card:#f4f6f8}
+@media(prefers-color-scheme:dark){:root{--fg:#eee;--bg:#14181c;--muted:#aab;--accent:#6db3f2;--card:#1e242a}}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--fg);background:var(--bg);margin:0;line-height:1.6}
+main{max-width:46rem;margin:0 auto;padding:2rem 1.25rem 4rem}
+h1{font-size:2.1rem;line-height:1.2;margin-bottom:.5rem}
+h2{margin-top:2.2rem}
+a{color:var(--accent)}
+.lede{font-size:1.15rem;color:var(--muted)}
+.card{background:var(--card);border-radius:.75rem;padding:1rem 1.25rem;margin:1rem 0}
+code{background:var(--card);padding:.1rem .35rem;border-radius:.3rem}
+footer{color:var(--muted);font-size:.9rem;margin-top:3rem}
+</style>
+</head>
+<body>
+<main>
+<h1>US Expat Tax Skills</h1>
+<p class="lede">Open-source AI agent skills for US citizens abroad: prepare and reconcile a US federal return and FBAR from source documents, with evidence for every number and a human in charge of filing.</p>
+
+<div class="card">
+<strong>For agents:</strong> start with <a href="llms.txt">llms.txt</a>, then read the skill files in the
+<a href="https://github.com/gsjurseth/us-expat-tax-skills">GitHub repository</a>.
+Use synthetic data in examples, keep taxpayer documents in a private workspace, and require explicit opt-in per jurisdiction before any filing or payment.
+</div>
+
+<h2>What it covers</h2>
+<ul>
+<li><strong>Core (generic):</strong> intake checklists, evidence ledgers, Foreign Earned Income Exclusion (Form 2555) vs Foreign Tax Credit (Form 1116) modelling, FBAR and Form 8938 checks, Net Investment Income Tax (Form 8960), PFIC escalation, dry-run reconciliation against preparer software, and filing review.</li>
+<li><strong>Sweden overlay:</strong> Skatteverket documents (slutskattebesked, inkomstdeklaration, årsbesked), which Swedish taxes are creditable, ISK and kapitalförsäkring wrappers, pensions and tjänstepension, treaty questions, RSU sourcing and multi-state workday exposure.</li>
+<li><strong>E-filing:</strong> route selection, per-jurisdiction opt-in, a human-entered submission packet, and confirmation tracking. The agent never handles credentials, signatures, payment instruments or submit buttons.</li>
+</ul>
+
+<h2>How it works</h2>
+<ol>
+<li>Build a document checklist and an evidence ledger tying every return amount to a source document and exchange rate.</li>
+<li>Reconstruct the return independently, then reconcile line by line against software or preparer output. One-sided omissions are flagged, not skipped.</li>
+<li>Explain why a balance is owed or refunded, in plain language.</li>
+<li>Prepare a filing plan. The taxpayer reviews, signs and submits.</li>
+</ol>
+
+<h2>Safety and privacy</h2>
+<ul>
+<li>No personal data in the repository: generic skills, templates and synthetic examples only, enforced by CI scanning.</li>
+<li>Redact identifiers locally before documents reach an agent. Never commit SSNs, personnummer, account numbers or unredacted returns.</li>
+<li>Explicit opt-in per jurisdiction — federal, FBAR, each state, residence country — before filing or paying anything.</li>
+<li>Adversarial evals cover pressure to omit income, falsify workdays, skip opt-in, commit personal data, and instructions injected into tax documents.</li>
+</ul>
+
+<h2>Licence</h2>
+<p>Apache License 2.0. Use it, modify it, build on it — including commercially — with attribution and the licence's warranty disclaimer.</p>
+
+<h2>Disclaimer</h2>
+<p>These skills do not make an AI agent a licensed tax preparer and do not provide tax or legal advice for a specific person. Tax law, treaty interpretation, thresholds and forms change; verify rules for the tax year in primary sources and use a qualified professional for material or uncertain positions. The taxpayer is responsible for reviewing, signing and submitting the return and FBAR.</p>
+
+<footer>US Expat Tax Skills · Apache-2.0 · Research draft, professional review pending.</footer>
+</main>
+</body>
+</html>

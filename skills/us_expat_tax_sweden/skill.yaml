@@ -1,0 +1,5 @@
+name: "us_expat_tax_sweden"
+title: "US Expat Tax - Sweden Overlay"
+description: "Apply Sweden specific documents, treaty questions and account types to a US expatriate return and FBAR for taxpayer review, not tax advice or a filed return."
+category: "Finance"
+include_in_prompt: false

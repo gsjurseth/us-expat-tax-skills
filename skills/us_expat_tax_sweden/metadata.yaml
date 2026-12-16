@@ -1,0 +1,20 @@
+name: us_expat_tax_sweden
+version: 0.2.0
+status: research_draft
+verified_by: pending
+last_verified: 2026-12-16
+tax_years:
+  - 2025
+jurisdiction: Sweden residence with US federal filing
+depends_on:
+  - us_expat_tax
+primary_sources:
+  - Skatteverket income tax return guidance
+  - Skatteverket foreign tax settlement guidance
+  - IRS Sweden tax treaty documents
+  - IRS foreign tax credit special issues
+out_of_scope:
+  - Swedish company, VAT and payroll filing
+  - Determining PFIC status of Swedish funds without professional review
+  - Treaty disclosure positions without professional review
+  - BankID login or signing for the taxpayer

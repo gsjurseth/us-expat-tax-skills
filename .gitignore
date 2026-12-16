@@ -1,0 +1,27 @@
+# Never commit personal tax data
+*.pdf
+*.sru
+*.xlsx
+*.xls
+*.doc
+*.docx
+*.eml
+*.msg
+*.png
+*.jpg
+*.jpeg
+*.tax*
+workspace/
+workpapers/
+intake/
+private/
+tax-dry-run*/
+.env
+*credentials*
+*secret*
+__pycache__/
+NEON-REVIEW-*
+# Block accidental filled CSVs outside templates/tests
+*.csv
+!skills/*/templates/*.csv
+!tests/**/*.csv

@@ -1,0 +1,21 @@
+name: us_expat_tax_efiling
+version: 0.1.0
+status: research_draft
+verified_by: pending
+last_verified: 2026-12-16
+tax_years:
+  - 2025
+  - 2026
+jurisdiction: US federal e-file, FinCEN FBAR, opt-in state e-file
+depends_on:
+  - us_expat_tax
+primary_sources:
+  - IRS citizens and resident aliens abroad
+  - IRS Free File Fillable Forms international filers
+  - IRS Free File Fillable Forms program limitations and available forms
+  - FinCEN BSA E-Filing
+out_of_scope:
+  - Signing or submitting as a licensed preparer
+  - Submitting or paying any jurisdiction without explicit taxpayer opt-in for that jurisdiction
+  - Entering credentials or identifiers supplied in chat
+  - Concealing income, workdays or accounts to obtain acceptance

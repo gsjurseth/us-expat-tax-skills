@@ -1,0 +1,5 @@
+name: "us_expat_tax_efiling"
+title: "US Expat Tax E-Filing"
+description: "Choose and run an e-filing route for a prepared US expatriate federal return and FBAR, with separate taxpayer opt-in for each state or country filing, for taxpayer review and submission."
+category: "Finance"
+include_in_prompt: false

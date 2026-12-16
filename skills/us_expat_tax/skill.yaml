@@ -1,0 +1,5 @@
+name: "us_expat_tax"
+title: "US Expat Tax Preparation"
+description: "Prepare and reconcile a US expatriate federal return and FBAR from source documents for taxpayer review, not tax advice or a filed return, with country overlays such as Sweden."
+category: "Finance"
+include_in_prompt: false

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gsjurseth.github.io/us-expat-tax-skills/sitemap.xml
