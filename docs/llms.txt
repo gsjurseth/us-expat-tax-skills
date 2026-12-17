@@ -1,6 +1,6 @@
 # US Expat Tax Skills
 
-> Open-source AI agent skills for US expatriate federal tax preparation and FBAR from source documents, with country overlays for Sweden and draft overlays for United Kingdom, Germany, France, Netherlands, Spain, Portugal, Italy, Ireland, Switzerland, Norway, Denmark, Finland. Apache-2.0. Research draft (professional review pending). Not tax advice; taxpayer reviews, signs and submits.
+> Open-source AI agent skills for US expatriate federal tax preparation and FBAR from source documents, with country overlays for Sweden and draft overlays for United Kingdom, Germany, France, Netherlands, Spain, Portugal, Italy, Ireland, Switzerland, Norway, Denmark, Finland. Apache-2.0. Built to file with: the maintainer uses it for their own return. Not tax advice and no independent professional review yet; taxpayer reviews, signs and submits.
 
 Repository: https://github.com/gsjurseth/us-expat-tax-skills
 Website: https://gsjurseth.github.io/us-expat-tax-skills/
