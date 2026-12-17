@@ -1,6 +1,6 @@
 # US Expat Tax Skills
 
-Agent skills for preparing and reconciling a US expatriate federal tax return and FBAR from source documents.
+Agent skills you can actually file with: prepare, reconcile and submit a US expatriate federal tax return and FBAR from source documents, with an AI agent doing the heavy lifting and you reviewing, signing and submitting.
 
 ## Design
 
@@ -14,10 +14,12 @@ This separation matters because US rules, residence-country rules and personal f
 
 ## Intended use
 
+This is built to be used for a real filing, not just studied. The maintainer is using it for their own return. The workflow takes you from source documents to a reviewed, ready-to-submit return and FBAR; the disclaimer below is about responsibility, not about whether it works.
+
 - Build a document checklist and evidence ledger.
 - Reconstruct a prior year return and compare it with software or preparer output.
 - Explain why a balance is owed or refunded.
-- Prepare data for expat tax software, FinCEN FBAR filing or a professional review.
+- Produce the filing packet: form-by-form amounts for expat tax software, Free File Fillable Forms or paper, the FinCEN FBAR entries, and the payment details — then you enter, sign and submit.
 - Keep an audit trail from every return amount back to a source document and exchange rate.
 
 ## Limits
@@ -38,7 +40,7 @@ For a public release, export portable Agent Skills versions with frontmatter and
 
 ## Status
 
-Research draft, version 0.2.0, verified_by pending. The Sweden overlay and dry-run workflow need validation against synthetic evals, real redacted cases and professional review before any public release. Licensed under the Apache License 2.0 (see LICENSE): permissive use, modification and commercial use, an explicit patent grant, attribution preservation, and a strong warranty and liability disclaimer.
+Version 0.2.0, in real use by the maintainer for their own filing; verified_by pending, meaning no independent professional review yet. The Sweden overlay is the most developed. The 12 other country overlays are early drafts — treat those as starting points to verify, not as filing-ready. Licensed under the Apache License 2.0 (see LICENSE): permissive use, modification and commercial use, an explicit patent grant, attribution preservation, and a strong warranty and liability disclaimer.
 
 ## Repository layout
 
