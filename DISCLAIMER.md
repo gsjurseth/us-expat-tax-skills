@@ -1,6 +1,6 @@
 # Disclaimer
 
-This project provides general information and document organisation tools. It is not tax, legal or accounting advice and it does not create a preparer, adviser or client relationship.
+This project is a working tool for preparing and filing a US expatriate tax return and FBAR with an AI agent. It is not tax, legal or accounting advice and it does not create a preparer, adviser or client relationship. You can use it to file — the maintainer does — but the return is yours: you review it, you sign it, you submit it, and you carry the responsibility for it.
 
 US expatriate tax depends on citizenship, residence, income source and character, treaty provisions, account wrappers, elections and the law for the specific tax year. A result that is correct for one taxpayer can be wrong for another with similar income.
 
